@@ -1,8 +1,10 @@
 {
-    "mcpServers": {
-        "apple-books-mcp": {
-            "command": "uvx",
-            "args": [ "apple-books-mcp@latest" ]
-        }
+  "mcpServers": {
+    "apple-books-mcp": {
+      "command": "uvx",
+      "args": [
+        "apple-books-mcp@latest"
+      ]
     }
+  }
 }
