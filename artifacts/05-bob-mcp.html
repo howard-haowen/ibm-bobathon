@@ -208,7 +208,7 @@
 
     <div class="prompt-block" style="margin-top: 16px;">
       <div class="prompt-block-header">
-        <span class="prompt-block-label agent">Prompt A — 畫出 API 資源關係圖（<span class="pill pill-agent">Agent - 執行模式</span>）</span>
+        <span class="prompt-block-label agent">Prompt — 畫出 API 資源關係圖（<span class="pill pill-agent">Agent - 執行模式</span>）</span>
         <button class="copy-btn" data-target="p-mcp-exc">複製 Prompt</button>
       </div>
       <pre id="p-mcp-exc">使用 Excalidraw MCP 幫我畫一張七龍珠 API (https://dragonball-api.com/api-docs)的資源關係圖，以繁體中文清楚呈現角色、星球與變身之間的關聯與核心欄位。完成後把圖上傳到 excalidraw.com，並用預設瀏覽器打開。</pre>
@@ -217,18 +217,6 @@
     <div class="expected">✓ 先調用 <code>mcp__excalidraw__read_me</code>，再調用 <code>mcp__excalidraw__create_view</code> 繪圖
 ✓ 產出手繪風格的關係圖，包含三個方塊與兩條關聯箭頭
 ✓ 以繁體中文說明圖的內容；顯示方式依 Bob 版本而定，若沒看到圖形，請 Bob 說明圖形出現在哪裡</div>
-
-    <div class="prompt-block" style="margin-top: 24px;">
-      <div class="prompt-block-header">
-        <span class="prompt-block-label agent">Prompt B — 畫出你的網頁應用架構圖（<span class="pill pill-agent">Agent - 執行模式</span>）</span>
-        <button class="copy-btn" data-target="p-mcp-exc-2">複製 Prompt</button>
-      </div>
-      <pre id="p-mcp-exc-2">請根據我們目前的七龍珠角色圖鑑專案架構，使用 Excalidraw 畫出一張系統架構與資料流程圖，呈現瀏覽器、本地檔案與外部 API 之間的調用順序。</pre>
-    </div>
-    <div class="expected-label">預期 Bob 的回覆特徵</div>
-    <div class="expected">✓ 先實際讀取 <code>dragonball/</code> 內的檔案，再繪圖
-✓ 圖中元件與你的檔案一致，並用編號箭頭呈現資料流程
-✓ 如果你還沒完成模組 02，Bob 會回報找不到該資料夾，可以先回頭完成，或改用 Prompt A</div>
 
     <!-- Server 3: workspace -->
     <h3 style="font-size: 18px; font-weight: 600; margin: 32px 0 12px; color: #0e6027;">實戰 3：Streamable HTTP MCP — 跨網路微服務整合</h3>
