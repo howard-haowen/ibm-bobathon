@@ -44,9 +44,23 @@
           <span class="prompt-block-label agent">Prompt — 安裝 Git 並取得專案檔案（<span class="pill pill-agent">Agent - 執行模式</span>）</span>
           <button class="copy-btn" data-target="p-git">複製 Prompt</button>
         </div>
-        <pre id="p-git">請幫我檢查電腦是否已安裝 Git（若尚未安裝請自動幫我完成安裝），並下載工作坊專案（https://github.com/howard-haowen/ibm-bobathon.git）。
+        <pre id="p-git">請幫我完成以下兩件事，所有步驟都用命令列工具自動執行，不需要我另外開終端機：
 
-完成後請告訴我 Git 版本以及專案資料夾內的檔案清單！</pre>
+1. 偵測我的電腦是否已安裝 Git：
+   - macOS：先確認 Homebrew 是否存在；若有則執行 brew install git；若沒有 Homebrew，先執行官方安裝腳本安裝 Homebrew，再執行 brew install git
+   - Windows：執行 winget install --id Git.Git 安裝
+
+2. 安裝完成後，執行以下指令下載工作坊專案：
+   git clone --single-branch --branch workshop/w07 \
+     https://github.com/howard-haowen/ibm-bobathon.git \
+     ibm-bobathon-w07
+
+完成後告訴我：(a) Git 版本號，(b) 下載的資料夾完整路徑，(c) 資料夾內的頂層檔案清單。</pre>
+      </div>
+
+      <div class="callout-tip">
+        <span class="tip-badge">替代方案</span>
+        <div class="tip-content">若安裝 Git 失敗，可改為直接下載 ZIP 取得專案檔案，下載連結：<a href="https://github.com/howard-haowen/ibm-bobathon/archive/refs/heads/workshop/w07.zip" target="_blank" rel="noopener">https://github.com/howard-haowen/ibm-bobathon/archive/refs/heads/workshop/w07.zip</a></div>
       </div>
     </section>
 
