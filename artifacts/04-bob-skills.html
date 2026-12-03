@@ -105,7 +105,7 @@ description: 回答七龍珠角色、星球、變身與戰力相關問題，會�
 
     <!-- 2. 跨領域 Skills 矩陣 -->
     <h2 class="section-title" id="section-catalog">2. 跨領域熱門 Skills 矩陣</h2>
-    <p class="section-desc">工作坊工作區已內建多種實用技能，輸入 <code>/</code> 即可在對話框選取。下表挑出與「做一個網頁應用」最相關的幾類：</p>
+    <p class="section-desc">工作坊專案的 <code>.bob/skills/</code> 資料夾已內建多種實用技能，輸入 <code>/</code> 即可在對話框選取。下表依領域整理這些專案內建技能：</p>
 
     <table class="carbon-table">
       <thead>
@@ -117,29 +117,34 @@ description: 回答七龍珠角色、星球、變身與戰力相關問題，會�
       </thead>
       <tbody>
         <tr>
-          <td><strong>前端與網頁</strong></td>
-          <td><code>frontend-design</code><br><code>web-design-guidelines</code></td>
-          <td>替網頁介面建立更有辨識度的視覺設計；依 Web 介面準則檢查可及性與使用者體驗，適合用來改善你的角色圖鑑。</td>
+          <td><strong>瀏覽器與網頁擷取</strong></td>
+          <td><code>agent-browser</code><br><code>defuddle</code></td>
+          <td>自動操作瀏覽器（導覽、填表、截圖、擷取資料與測試網頁）；把雜亂網頁萃取成乾淨的 Markdown。</td>
         </tr>
         <tr>
-          <td><strong>架構與圖表</strong></td>
-          <td><code>architecture-designer</code><br><code>design-doc-mermaid</code><br><code>excalidraw-diagram-generator</code></td>
-          <td>評估系統架構、撰寫架構決策紀錄；以 Mermaid 或 Excalidraw 畫出資料流程與架構圖（模組 05 會再用 Excalidraw MCP 實作）。</td>
-        </tr>
-        <tr>
-          <td><strong>數據與腳本</strong></td>
-          <td><code>cli-developer</code><br><code>summarize</code></td>
-          <td>開發具備參數解析與錯誤處理的 CLI 工具；提煉網址、檔案與影音的核心摘要。</td>
-        </tr>
-        <tr>
-          <td><strong>文獻與研究</strong></td>
-          <td><code>research</code><br><code>defuddle</code></td>
-          <td>針對問題跨來源查證並產出研究筆記；把雜亂網頁萃取成乾淨的 Markdown。</td>
+          <td><strong>圖表與格式轉換</strong></td>
+          <td><code>excalidraw-diagram-generator</code><br><code>markdown-to-html</code></td>
+          <td>用自然語言產生 Excalidraw 流程圖與架構圖（模組 05 會再用 Excalidraw MCP 實作）；把 Markdown 轉成 HTML。</td>
         </tr>
         <tr>
           <td><strong>簡報與雲端發佈</strong></td>
-          <td><code>frontend-slides</code><br><code>deploy-to-vercel</code><br><code>publish-to-pages</code></td>
-          <td>把內容做成互動簡報；把網頁一鍵部署到 Vercel 或 GitHub Pages 取得公開網址（模組 06 會用到）。</td>
+          <td><code>frontend-slides</code><br><code>deploy-to-vercel</code><br><code>publish-to-pages</code><br><code>here-now</code></td>
+          <td>把內容做成動畫簡報；把網頁一鍵部署到 Vercel、GitHub Pages 或 here.now 取得公開網址（模組 06 會用到）。</td>
+        </tr>
+        <tr>
+          <td><strong>筆記與知識庫</strong></td>
+          <td><code>obsidian-cli</code><br><code>obsidian-markdown</code></td>
+          <td>用命令列讀寫、搜尋 Obsidian 筆記庫；撰寫含雙向連結、嵌入與 Callout 的 Obsidian 格式 Markdown。</td>
+        </tr>
+        <tr>
+          <td><strong>語言學習</strong></td>
+          <td><code>language-learning</code><br><code>language-learning-workflow</code></td>
+          <td>透過對話、單字與文法練習學習任何語言；串接新聞閱讀、生詞提取、筆記歸檔到 Cheatsheet 發佈的完整流程。</td>
+        </tr>
+        <tr>
+          <td><strong>生產力與協作</strong></td>
+          <td><code>workspace-cli</code></td>
+          <td>設定 Google Workspace MCP Server，並用命令列操作 Google Calendar、Gmail、Drive。</td>
         </tr>
       </tbody>
     </table>
