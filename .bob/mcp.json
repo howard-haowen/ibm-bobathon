@@ -38,7 +38,7 @@
     },
     "excalidraw": {
       "url": "https://mcp.excalidraw.com",
-      "disabled": true
+      "disabled": false
     }
   }
 }
