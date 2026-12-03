@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04 領域技能：用 /create-skill 做一個會查七龍珠 API 的 Skill — AI Agents 工作流工作坊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="workshop.css">
+</head>
+<body>
+
+  <div class="utility-bar">IBM Bob · AI Agents 工作流工作坊 · 模組 04 領域技能</div>
+
+  <nav class="top-nav">
+    <a class="logo" href="index.html">IBM <span>Bob</span></a>
+    <a class="back-link" href="index.html">← 回索引</a>
+  </nav>
+
+  <main class="page-content">
+
+    <div class="hero">
+      <p class="hero-eyebrow">工作坊教材 · 模組 04 · 上午核心機制</p>
+      <span class="scenario-tag">主線專案：做一個會查七龍珠 API 的 Skill</span>
+      <h1>領域技能生態（Skills）：<br>把「查 API 回答問題」封裝成可重用的技能</h1>
+      <p>如果說 Rules 是 AI 的「行為底線與標準」，那麼 <strong>Skills（技能）</strong> 就是 AI 的「專業工具箱與標準作業程序（SOP）」。本單元先認識 Skill 的結構與生態，再用 Bob 內建的 <code>/create-skill</code> 親手做一個 <strong>七龍珠問答 Skill</strong>：它會依問題挑選正確的 API 端點、即時查詢，再用繁體中文回答並附上資料來源。</p>
+    </div>
+
+    <!-- IBM Bob 的四大核心支柱 -->
+    <div style="background: #fbfbfb; border: 1px solid #e0e0e0; padding: 20px 24px; margin-bottom: 32px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h3 style="font-size: 16px; font-weight: 600; margin: 0; color: #161616;">IBM Bob 的四大核心支柱</h3>
+        <span style="font-size: 12px; color: #525252;">點擊可直接切換至各模組教材</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;">
+        <a href="02-bob-modes.html" style="display: block; border-top: 4px solid #0f62fe; border: 1px solid #e0e0e0; padding: 14px 16px; background: #fff; text-decoration: none; color: inherit; border-radius: 2px; transition: border-color 0.2s;">
+          <div style="font-size: 11px; font-weight: 700; color: #0043ce; text-transform: uppercase; margin-bottom: 4px;">Pillar 1</div>
+          <div style="font-size: 15px; font-weight: 600; color: #161616; margin-bottom: 4px;">Modes（模式） →</div>
+          <div style="font-size: 12px; color: #525252; line-height: 1.4;">Ask - 理解模式 / Plan - 規劃模式 / Agent - 執行模式 權限劃分與任務協作</div>
+        </a>
+
+        <a href="03-bob-rules.html" style="display: block; border-top: 4px solid #da1e28; border: 1px solid #e0e0e0; padding: 14px 16px; background: #fff; text-decoration: none; color: inherit; border-radius: 2px; transition: border-color 0.2s;">
+          <div style="font-size: 11px; font-weight: 700; color: #da1e28; text-transform: uppercase; margin-bottom: 4px;">Pillar 2</div>
+          <div style="font-size: 15px; font-weight: 600; color: #161616; margin-bottom: 4px;">Rules（規則） →</div>
+          <div style="font-size: 12px; color: #525252; line-height: 1.4;">持久化行為約束、品質護欄與團隊標準</div>
+        </a>
+
+        <a href="04-bob-skills.html" style="display: block; border-top: 4px solid #0f62fe; border: 1px solid #0f62fe; padding: 14px 16px; background: #edf5ff; text-decoration: none; color: inherit; border-radius: 2px;">
+          <div style="font-size: 11px; font-weight: 700; color: #0043ce; text-transform: uppercase; margin-bottom: 4px;">Pillar 3 · 本單元</div>
+          <div style="font-size: 15px; font-weight: 600; color: #0f62fe; margin-bottom: 4px;">Skills（技能）</div>
+          <div style="font-size: 12px; color: #525252; line-height: 1.4;">隨用隨載的領域工作流與 SOP 封裝</div>
+        </a>
+
+        <a href="05-bob-mcp.html" style="display: block; border-top: 4px solid #198038; border: 1px solid #e0e0e0; padding: 14px 16px; background: #fff; text-decoration: none; color: inherit; border-radius: 2px; transition: border-color 0.2s;">
+          <div style="font-size: 11px; font-weight: 700; color: #0e6027; text-transform: uppercase; margin-bottom: 4px;">Pillar 4</div>
+          <div style="font-size: 15px; font-weight: 600; color: #161616; margin-bottom: 4px;">MCP（協議） →</div>
+          <div style="font-size: 12px; color: #525252; line-height: 1.4;">連接外部工具、繪圖與即時資料源</div>
+        </a>
+      </div>
+    </div>
+
+    <nav class="toc" aria-label="目錄">
+      <div class="toc-title">本頁目錄</div>
+      <ol>
+        <li><a href="#section-concept">什麼是 Skill？</a><span class="toc-sub">— 按需載入與 SKILL.md 解構</span></li>
+        <li><a href="#section-catalog">跨領域熱門 Skills 矩陣</a><span class="toc-sub">— 與本專案相關的內建技能</span></li>
+        <li><a href="#section-find">/find-skills 自主探索與安裝</a><span class="toc-sub">— skills.sh 生態系</span></li>
+        <li><a href="#section-custom">實戰：用 /create-skill 做七龍珠問答 Skill</a><span class="toc-sub">— 建立、驗證與排錯</span></li>
+        <li><a href="#section-dept">各科系延伸</a><span class="toc-sub">— 做出你專業版本的 Skill</span></li>
+        <li><a href="#section-takehome">課外延伸挑戰</a><span class="toc-sub">— 讓 Skill 更聰明</span></li>
+      </ol>
+    </nav>
+
+    <!-- 1. 什麼是 Skill -->
+    <h2 class="section-title" id="section-concept">1. 什麼是 Skill？按需載入與 SKILL.md 解構</h2>
+    <p class="section-desc">Skill 的核心精神是<strong>「隨用隨載（On-Demand Loading）」</strong>。平時不佔用上下文空間，只有當你在對話中輸入 <code>/skill-name</code>，或 Bob 判斷你的需求符合該 Skill 的描述時，才會載入完整的 SOP 指引。這和每次對話都會載入的 Rules 不同。</p>
+
+    <div class="path-badge"><span class="pb-label">專案存放路徑</span><span>.bob/skills/&lt;skill-name&gt;/SKILL.md</span></div>
+
+    <div style="background: #fbfbfb; border: 1px solid #e0e0e0; padding: 24px; margin-bottom: 32px;">
+      <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">📄 SKILL.md 結構拆解（本單元要做的 Skill 長這樣）：</h3>
+      <pre class="code-block" style="background:#fff; border:1px solid #d0e2ff;">---
+name: dragonball-qa
+description: 回答七龍珠角色、星球、變身與戰力相關問題，會即時呼叫七龍珠 API 查詢。當使用者詢問七龍珠角色資料、出身星球、變身形態或比較戰力時使用。
+---
+
+# 七龍珠問答工作流
+
+1. 判斷問題類型，選擇端點（角色、星球、變身）。
+2. 呼叫 https://dragonball-api.com/api 查詢，不憑記憶回答。
+3. 用繁體中文回答，並附上你查詢的端點。</pre>
+      <ul style="font-size: 13px; color: #525252; padding-left: 18px; margin-top: 12px; line-height: 1.6;">
+        <li><code>name</code>：技能名稱，必須與資料夾名稱一致，且為小寫英文、數字與連字號（kebab-case）。名稱不合規的資料夾會被 Bob 略過，而且不會顯示錯誤。</li>
+        <li><code>description</code>：告訴 Bob 「什麼時候該啟用這個技能」。這是語意觸發的依據，寫得越具體，越不會在不相關的時候被誤觸發，也越不會該用時沒用。</li>
+        <li><code>--- 下方正文</code>：技能被啟用後 Bob 收到的完整指示，包含步驟、限制與輸出格式。</li>
+      </ul>
+    </div>
+
+    <div class="tip-box">
+      <div>
+        <p><strong>Rules 與 Skills 怎麼分工？</strong></p>
+        <p>Rules 放「每次都必須遵守的紅線」（例如繁中譯名），所以常駐。Skills 放「特定任務才需要的流程」（例如怎麼查七龍珠資料），所以隨用隨載。你的 Skill 會自動受到模組 03 的規則約束，不用在 Skill 裡重寫譯名表。</p>
+      </div>
+    </div>
+
+    <!-- 2. 跨領域 Skills 矩陣 -->
+    <h2 class="section-title" id="section-catalog">2. 跨領域熱門 Skills 矩陣</h2>
+    <p class="section-desc">工作坊工作區已內建多種實用技能，輸入 <code>/</code> 即可在對話框選取。下表挑出與「做一個網頁應用」最相關的幾類：</p>
+
+    <table class="carbon-table">
+      <thead>
+        <tr>
+          <th style="width: 20%;">領域類別</th>
+          <th style="width: 25%;">Skill 名稱</th>
+          <th style="width: 55%;">用途與能力說明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>前端與網頁</strong></td>
+          <td><code>frontend-design</code><br><code>web-design-guidelines</code></td>
+          <td>替網頁介面建立更有辨識度的視覺設計；依 Web 介面準則檢查可及性與使用者體驗，適合用來改善你的角色圖鑑。</td>
+        </tr>
+        <tr>
+          <td><strong>架構與圖表</strong></td>
+          <td><code>architecture-designer</code><br><code>design-doc-mermaid</code><br><code>excalidraw-diagram-generator</code></td>
+          <td>評估系統架構、撰寫架構決策紀錄；以 Mermaid 或 Excalidraw 畫出資料流程與架構圖（模組 05 會再用 Excalidraw MCP 實作）。</td>
+        </tr>
+        <tr>
+          <td><strong>數據與腳本</strong></td>
+          <td><code>cli-developer</code><br><code>summarize</code></td>
+          <td>開發具備參數解析與錯誤處理的 CLI 工具；提煉網址、檔案與影音的核心摘要。</td>
+        </tr>
+        <tr>
+          <td><strong>文獻與研究</strong></td>
+          <td><code>research</code><br><code>defuddle</code></td>
+          <td>針對問題跨來源查證並產出研究筆記；把雜亂網頁萃取成乾淨的 Markdown。</td>
+        </tr>
+        <tr>
+          <td><strong>簡報與雲端發佈</strong></td>
+          <td><code>frontend-slides</code><br><code>deploy-to-vercel</code><br><code>publish-to-pages</code></td>
+          <td>把內容做成互動簡報；把網頁一鍵部署到 Vercel 或 GitHub Pages 取得公開網址（模組 06 會用到）。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 3. /find-skills -->
+    <h2 class="section-title" id="section-find">3. /find-skills：自主探索與安裝技能</h2>
+    <p class="section-desc">找不到現成技能時，可以透過 <code>find-skills</code> 用自然語言描述需求，由 Bob 到開放技能庫（<a href="https://skills.sh/" target="_blank" rel="noopener">skills.sh</a>）搜尋候選技能：</p>
+
+    <div class="prompt-block">
+      <div class="prompt-block-header">
+        <span class="prompt-block-label">Prompt — 探索網頁與 API 資料視覺化技能（<span class="pill pill-ask">Ask - 理解模式</span> / <span class="pill pill-agent">Agent - 執行模式</span>）</span>
+        <button class="copy-btn" data-target="p-find-skill">複製 Prompt</button>
+      </div>
+      <pre id="p-find-skill">/find-skills 我正在開發一個呼叫公開 API 的資料視覺化網頁應用，請推薦適合用來「提升介面設計質感」或「繪製架構與圖表」的技能（Skills），並說明各自的用途。</pre>
+    </div>
+
+    <div class="expected-label">預期 Bob 的回覆特徵</div>
+    <div class="expected">✓ 搜尋技能庫，列出符合需求的 2 到 3 個候選 Skills
+✓ 清楚解釋每個 Skill 的用途與適用時機
+✓ 提供標準安裝指令供你審閱確認，不會自行安裝</div>
+
+    <div class="callout" style="margin-top: 16px;">
+      <strong>標準安裝慣例（Project Rule）：</strong><br>
+      專案規定 Skill 預設安裝於<strong>專案層級</strong>、指定 <code>--agent bob</code>，並加入 <code>-y</code> 略過互動確認：
+    </div>
+    <pre class="code-block">npx skills add &lt;registry-url&gt; --skill &lt;skill-name&gt; --agent bob -y</pre>
+
+    <!-- 4. 自訂 Skill -->
+    <h2 class="section-title" id="section-custom">4. 實戰：用 /create-skill 做七龍珠問答 Skill</h2>
+    <p class="section-desc">Bob 內建 <code>/create-skill</code> 指令，會在對話中一步一步引導你建立 Skill。你只要把「它該做什麼」講清楚，剩下的檔案結構交給 Bob。</p>
+
+    <h3 style="font-size: 18px; font-weight: 600; margin: 8px 0 12px;">步驟 1：用 /create-skill 建立 Skill（<span class="pill pill-agent">Agent - 執行模式</span>）</h3>
+    <div class="prompt-block">
+      <div class="prompt-block-header">
+        <span class="prompt-block-label agent">Prompt 1 — 建立 dragonball-qa（Agent - 執行模式）</span>
+        <button class="copy-btn" data-target="p-make-skill">複製 Prompt</button>
+      </div>
+      <pre id="p-make-skill">我想建立一個名為 dragonball-qa 的專屬問答技能：
+功能是根據使用者的提問，即時向七龍珠 API (https://dragonball-api.com/api-docs)查詢角色、星球、變身與戰力數據，並以台灣繁體中文附帶資料來源回答。
+請引導我完成這個 Skill 的建立與設定！</pre>
+    </div>
+
+    <div class="expected-label">預期 Bob 的回覆特徵</div>
+    <div class="expected">✓ 引導你確認名稱、描述與存放位置，並建立 <code>.bob/skills/dragonball-qa/SKILL.md</code>
+✓ 檔案包含 <code>name</code> 與 <code>description</code> 的 frontmatter，以及上述 5 步工作流程
+✓ description 描述清楚觸發情境（詢問七龍珠角色、星球、變身、戰力）
+✓ SKILL.md 裡沒有任何寫死的角色資料</div>
+
+    <h3 style="font-size: 18px; font-weight: 600; margin: 24px 0 12px;">步驟 2：驗證 Skill（建議開新對話）</h3>
+    <p style="font-size: 14px; color: #525252; margin-bottom: 12px;">分兩種方式測試：第一題<strong>明確指名</strong>呼叫 Skill，第二、三題<strong>不提 Skill 名稱</strong>，看 Bob 能否依 description 自動啟用。</p>
+
+    <div class="prompt-block">
+      <div class="prompt-block-header">
+        <span class="prompt-block-label agent">Prompt 2 — 指名呼叫（Agent - 執行模式）</span>
+        <button class="copy-btn" data-target="p-test-skill-1">複製 Prompt</button>
+      </div>
+      <pre id="p-test-skill-1">/dragonball-qa 悟空有哪些變身形態？各自的氣是多少？</pre>
+    </div>
+    <div class="expected-label">預期 Bob 的回覆特徵</div>
+    <div class="expected">✓ 先以名稱查到悟空的 id，再呼叫 <code>/characters/{id}</code> 取得變身清單
+✓ 用繁體中文列出變身形態與各自的 ki 原字串（例如 <code>90 Septillion</code>）
+✓ 最後附上「資料來源」端點</div>
+
+    <div class="prompt-block" style="margin-top: 20px;">
+      <div class="prompt-block-header">
+        <span class="prompt-block-label">Prompt 3 — 不提 Skill 名稱（自動啟用）</span>
+        <button class="copy-btn" data-target="p-test-skill-2">複製 Prompt</button>
+      </div>
+      <pre id="p-test-skill-2">貝吉塔的出身星球是哪裡？那個星球現在還存在嗎？</pre>
+    </div>
+    <div class="expected-label">預期 Bob 的回覆特徵</div>
+    <div class="expected">✓ Bob 自行判斷該啟用 <code>dragonball-qa</code>，並向你確認或直接載入
+✓ 呼叫角色詳情端點，從 <code>originPlanet</code> 回答星球名稱與是否已被摧毀（<code>isDestroyed</code>）
+✓ 星球名稱依模組 03 的譯名規則顯示，並附資料來源</div>
+
+    <div class="tip-box" style="margin-top: 24px;">
+      <div>
+        <p><strong>🛠️ 常見問題排解</strong></p>
+        <p>① <strong>輸入 <code>/dragonball-qa</code> 找不到：</strong>確認資料夾名稱與 <code>name</code> 一致且為小寫連字號，檔案路徑是 <code>.bob/skills/dragonball-qa/SKILL.md</code>，必要時重新載入視窗或開新對話。</p>
+        <p>② <strong>沒有自動啟用：</strong>description 太籠統。請 Bob 把 description 改寫得更具體，並在設定中確認「允許 Bob 使用此技能」是開啟的。</p>
+        <p>③ <strong>答案和 API 不符：</strong>檢查 SKILL.md 是否寫死了資料，或沒有要求「必須呼叫 API」。</p>
+      </div>
+    </div>
+
+    <!-- 5. 各科系延伸 -->
+    <h2 class="section-title" id="section-dept">5. 各科系延伸：做出你專業版本的 Skill</h2>
+    <p class="section-desc">同樣的做法，換一個專業情境。展開你所屬科系的卡片，在 <strong>Agent - 執行模式</strong>貼上以 <code>/create-skill</code> 開頭的 Prompt，建立完再用一個你自己的問題測試它。</p>
+
+    <div class="dept-grid">
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag green">綠能科技</span>
+          <strong class="dept-name">綠能與資訊科技</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> ki-energy-converter：能量類比換算</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>把重複的「取資料、統一單位、做比較表」流程封裝，之後只要說「比較這兩個角色的 ki」。</p>
+          <p><strong>延伸方向：</strong>Skill 輸出統一格式的能量比較表，並清楚標示這是類比。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-04-green">複製 Prompt</button>
+            </div>
+            <pre id="p-04-green">我想建立一個名為 ki-energy-converter 的技能（Skill）：專門用來即時抓取角色戰力數據，並以統一的科學記號產出能量類比比較表。請引導我建立這個技能。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag mis">資管</span>
+          <strong class="dept-name">資訊管理</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> dragonball-data-audit：資料稽核</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>把稽核流程標準化成 Skill，每次拿到新資料都能用同一套檢查表。</p>
+          <p><strong>延伸方向：</strong>Skill 自動取得資料並輸出固定格式的稽核報告。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-04-mis">複製 Prompt</button>
+            </div>
+            <pre id="p-04-mis">我想建立一個名為 data-audit 的技能（Skill）：專門用來對公開 API 進行自動化資料品質稽核，並產出包含問題清單與嚴重度評估的標準報告。請引導我建立這個技能。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag cs">資工</span>
+          <strong class="dept-name">資訊工程</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> dragonball-client-gen：產生 API 客戶端</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>把「依規格寫出客戶端與測試」變成可重複使用的流程，換任何 API 都能套用。</p>
+          <p><strong>延伸方向：</strong>Skill 讀 OpenAPI 規格，產生客戶端與測試骨架。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-04-cs">複製 Prompt</button>
+            </div>
+            <pre id="p-04-cs">我想建立一個名為 client-generator 的技能（Skill）：專門依據 API 規格自動產生具備型別定義、錯誤處理與單元測試的 API 客戶端程式碼。請引導我建立這個技能。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag zh">華語</span>
+          <strong class="dept-name">華語文</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> dragonball-vocab-cards：詞彙學習卡</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>你把關語言品質，Skill 把你的教學設計固定下來，之後輸入角色名就能產出教材。</p>
+          <p><strong>延伸方向：</strong>Skill 輸出分級的詞彙卡與翻譯說明。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-04-zh">複製 Prompt</button>
+            </div>
+            <pre id="p-04-zh">我想建立一個名為 vocab-card-builder 的技能（Skill）：專門將輸入的角色資料翻譯為繁體中文，並萃取適合教學的重點詞彙與例句卡片。請引導我建立這個技能。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag chem">應用化學</span>
+          <strong class="dept-name">應用科學系化學組</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> character-periodic-table：週期表式圖鑑</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>把「依兩個屬性排成週期表」變成通用流程，之後換分類欄位只要改一句話。</p>
+          <p><strong>延伸方向：</strong>Skill 依指定欄位產生週期表式 HTML。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-04-chem">複製 Prompt</button>
+            </div>
+            <pre id="p-04-chem">我想建立一個名為 periodic-layout-generator 的技能（Skill）：專門將多屬性的實體資料，自動整理並排版成類似化學週期表佈局的 HTML 頁面。請引導我建立這個技能。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag phys">應用物理</span>
+          <strong class="dept-name">應用科學系物理組</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> ki-scale-analyzer：數量級與倍率分析</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>資料有 <code>unknown</code> 與 <code>Googolplex</code> 這類特殊值，Skill 可以把你對「怎麼處理不確定資料」的判斷固定下來。</p>
+          <p><strong>延伸方向：</strong>Skill 輸出數量級、倍率與不確定度說明。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-04-phys">複製 Prompt</button>
+            </div>
+            <pre id="p-04-phys">我想建立一個名為 scale-analyzer 的技能（Skill）：專門用來解析跨數量級數據、計算倍率差距並標註估算假設與不確定性。請引導我建立這個技能。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag biz">產業經營</span>
+          <strong class="dept-name">產業經營</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> ip-product-brief：角色商品企劃簡表</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>把你的企劃框架寫成 Skill，之後換任何角色都能快速產出一頁式簡表。</p>
+          <p><strong>延伸方向：</strong>Skill 依角色資料產出商品企劃簡表，並提醒授權風險。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-04-biz">複製 Prompt</button>
+            </div>
+            <pre id="p-04-biz">我想建立一個名為 product-brief-generator 的技能（Skill）：專門根據輸入的 IP 角色資料，自動產出一頁式商品企劃簡表與商業可行性評估。請引導我建立這個技能。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag mkt">數位行銷</span>
+          <strong class="dept-name">產業管理與數位行銷</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> character-post-writer：社群貼文產生器</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>把品牌語氣與貼文格式封裝成 Skill，一句話就能批量產出風格一致的貼文。</p>
+          <p><strong>延伸方向：</strong>Skill 依角色資料與族群輸出貼文與成效指標。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-04-mkt">複製 Prompt</button>
+            </div>
+            <pre id="p-04-mkt">我想建立一個名為 social-post-writer 的技能（Skill）：專門依據角色特色與目標受眾，自動產出 A/B 兩組社群推廣文案、Hashtag 與成效指標。請引導我建立這個技能。</pre>
+          </div>
+        </div>
+      </details>
+
+    </div>
+
+    <!-- 6. 課外發想 -->
+    <h2 class="section-title" id="section-takehome">6. 課外延伸挑戰（Take-Home Challenges）</h2>
+    <p class="section-desc">讓你的七龍珠問答 Skill 更聰明：</p>
+
+    <div style="background: #f4f4f4; border-left: 4px solid #8a3ffc; padding: 20px 24px; margin-bottom: 32px;">
+      <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 12px; color: #161616;">💡 Skill 進化發想：</h3>
+      <ol style="font-size: 14px; color: #525252; padding-left: 20px; line-height: 1.7;">
+        <li><strong>支援星球問題：</strong>讓 Skill 能回答「哪些星球已被摧毀」與「某星球出身的所有角色」（<code>/planets/{id}</code> 會帶出該星球的角色）。</li>
+        <li><strong>處理查不到：</strong>當使用者輸入中文名稱（如「悟空」）時，Skill 如何對應到 API 的英文名稱 Goku？試著讓它參考模組 03 的譯名表。</li>
+        <li><strong>改成腳本：</strong>用 <code>cli-developer</code> 或自己寫的 Skill，把查詢包成一個命令列工具，並用 <code>uv run</code> 執行。</li>
+      </ol>
+    </div>
+
+    <div class="cta-banner">
+      <h3>下一步：連接外部世界與即時資料（MCP）</h3>
+      <p>掌握了 Rules 與 Skills 之後，我們要讓 Bob 連上更多外部工具！下一模組將用 Excalidraw MCP 把 API 架構畫成圖，並教你到 mcpservers.org 找更多 MCP Server！</p>
+      <p style="margin-top:14px">
+        <a href="05-bob-mcp.html" class="cta-link">前進模組 05：外部連接與即時資料（MCP）→</a>
+      </p>
+    </div>
+
+  </main>
+
+  <footer>
+    <span>Made with IBM Bob</span>
+  </footer>
+
+  <script src="workshop.js"></script>
+</body>
+</html>

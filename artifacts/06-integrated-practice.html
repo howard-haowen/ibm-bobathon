@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06 整合實戰：完成七龍珠圖鑑網頁應用並部署上線 — AI Agents 工作流工作坊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="workshop.css">
+</head>
+<body>
+
+  <div class="utility-bar">IBM Bob · AI Agents 工作流工作坊 · 模組 06 整合實戰</div>
+
+  <nav class="top-nav">
+    <a class="logo" href="index.html">IBM <span>Bob</span></a>
+    <a class="back-link" href="index.html">← 回索引</a>
+  </nav>
+
+  <main class="page-content">
+
+    <div class="hero">
+      <p class="hero-eyebrow">工作坊教材 · 模組 06 · 下午終極整合實戰</p>
+      <span class="scenario-tag">主線專案：完成七龍珠圖鑑並部署上線</span>
+      <h1>整合實戰：<br>把 12 位角色的雛型，擴充成完整的網頁應用</h1>
+      <p>前五個模組，你分別學會了 <strong>Modes</strong>（三大模式）、<strong>Rules</strong>（品質護欄）、<strong>Skills</strong>（專業工作流）與 <strong>MCP</strong>（外部工具）。本單元把它們串在一起：以 <a href="https://web.dragonball-api.com/" target="_blank" rel="noopener">官方範例網站</a> 為參考，把你在模組 02 做出的 12 位角色頁，擴充成包含<strong>全部角色、星球、變身形態、搜尋與繁體中文顯示</strong>的完整應用，最後部署成一個任何人都能打開的網址。</p>
+    </div>
+
+    <nav class="toc" aria-label="目錄">
+      <div class="toc-title">本頁目錄</div>
+      <ol>
+        <li><a href="#section-overview">實戰目標與全流程圖解</a><span class="toc-sub">— 參考網站有什麼、我們要加什麼</span></li>
+        <li><a href="#section-step1">步驟 1：研究參考網站並畫出架構</a><span class="toc-sub">— <span class="pill pill-ask">Ask - 理解模式</span> + Excalidraw MCP</span></li>
+        <li><a href="#section-step2">步驟 2：規劃擴充任務</a><span class="toc-sub">— <span class="pill pill-plan">Plan - 規劃模式</span></span></li>
+        <li><a href="#section-step3">步驟 3：分階段實作與驗證</a><span class="toc-sub">— <span class="pill pill-agent">Agent - 執行模式</span> + Rules + Skill</span></li>
+        <li><a href="#section-step4">步驟 4：部署上線與成果展示</a><span class="toc-sub">— deploy-to-vercel + frontend-slides</span></li>
+        <li><a href="#section-debug">服務暫時無法連線時</a><span class="toc-sub">— API、MCP 與部署的排錯提示</span></li>
+        <li><a href="#section-dept">各科系延伸專題</a><span class="toc-sub">— 8 個專題，各加一個功能</span></li>
+        <li><a href="#section-checklist">自我檢驗清單</a><span class="toc-sub">— 完成了哪些</span></li>
+      </ol>
+    </nav>
+
+    <!-- 1. 實戰目標 -->
+    <h2 class="section-title" id="section-overview">1. 實戰目標與全流程圖解</h2>
+    <p class="section-desc">一個完整的應用開發循環，是「看懂需求 ➔ 規劃 ➔ 實作 ➔ 驗證 ➔ 上線」。你已經走過其中的雛型階段，現在把整個循環完整走一遍：</p>
+
+    <div class="workflow-steps">
+      <div class="workflow-step ask">
+        <div class="step-num">Step 1</div>
+        <div class="step-mode">Ask - 理解模式 + MCP</div>
+        <div class="step-desc">研究參考網站，並用 Excalidraw 畫出要做的架構</div>
+      </div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step plan">
+        <div class="step-num">Step 2</div>
+        <div class="step-mode">Plan - 規劃模式</div>
+        <div class="step-desc">擬定擴充任務拆解與驗收標準</div>
+      </div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step agent">
+        <div class="step-num">Step 3</div>
+        <div class="step-mode">Agent - 執行模式 + Rules + Skill</div>
+        <div class="step-desc">分階段實作，用 Skill 驗證資料</div>
+      </div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step agent">
+        <div class="step-num">Step 4</div>
+        <div class="step-mode">Agent - 執行模式</div>
+        <div class="step-desc">部署上線，並做一份成果簡報</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 18px; font-weight: 600; margin: 32px 0 12px;">參考網站有什麼？我們要多做什麼？</h3>
+    <p style="font-size: 14px; color: #525252; margin-bottom: 12px;">下表左欄是我們實際開啟 <a href="https://web.dragonball-api.com/" target="_blank" rel="noopener">web.dragonball-api.com</a> 觀察到的內容；網站之後可能改版，請以你當下看到的為準，並在步驟 1 補上你自己的觀察。</p>
+    <table class="carbon-table">
+      <thead>
+        <tr>
+          <th style="width: 22%;">項目</th>
+          <th style="width: 39%;">參考網站</th>
+          <th style="width: 39%;">我們的版本要加上</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>角色卡片牆</strong></td><td>圖片、名稱、種族與性別、基礎 ki、最大 ki、所屬陣營</td><td>全部以<strong>繁體中文</strong>顯示欄位與譯名</td></tr>
+        <tr><td><strong>載入更多</strong></td><td>往下捲動時持續載入更多角色</td><td>先做「載入更多」按鈕；自動捲動載入列為挑戰</td></tr>
+        <tr><td><strong>角色詳情</strong></td><td>點擊卡片後顯示該角色的原始 JSON</td><td>整理成易讀的詳情頁，含出身星球與變身形態</td></tr>
+        <tr><td><strong>統計資訊</strong></td><td>頁尾顯示各類資料的數量</td><td>數量由 API 即時計算，不寫死數字</td></tr>
+        <tr><td><strong>星球與變身</strong></td><td>首頁以角色為主</td><td>新增星球頁（可篩選已毀滅）與變身頁（可依 ki 排序）</td></tr>
+        <tr><td><strong>搜尋與篩選</strong></td><td>以我們觀察的首頁為準，沒有明顯的搜尋框</td><td>名稱搜尋、種族篩選</td></tr>
+      </tbody>
+    </table>
+
+    <div class="tip-box" style="margin-top: 16px;">
+      <div>
+        <p><strong>觀察到的現象：</strong>參考網站頁尾顯示的變身形態數量，與我們直接查詢 API 的結果不一致。外部資料會變動，所以你的程式要從 API 計算數量，不要把數字寫死。這也是實務上很常見的問題。</p>
+      </div>
+    </div>
+
+    <!-- 2. Step 1 -->
+    <h2 class="section-title" id="section-step1">步驟 1：研究參考網站並畫出架構（<span class="pill pill-ask">Ask - 理解模式</span> + Excalidraw MCP）</h2>
+    <p class="section-desc">先搞清楚「要做什麼」再動手。這一步只讀不寫：先用你自己的眼睛看參考網站，再讓 <strong>Ask - 理解模式</strong>幫你把觀察整理成功能清單。</p>
+
+    <div class="callout">
+      <strong>先做這個：</strong>用瀏覽器打開 <a href="https://web.dragonball-api.com/" target="_blank" rel="noopener">web.dragonball-api.com</a>，花 3 分鐘操作一下：看卡片上有哪些資訊、往下捲會發生什麼事、點一張卡片會看到什麼。把你看到的寫成 3 到 5 行，貼進下面的 Prompt。
+    </div>
+
+    <div class="prompt-block" style="margin-top: 16px;">
+      <div class="prompt-block-header">
+        <span class="prompt-block-label ask">Prompt 1 — 把觀察整理成功能清單（<span class="pill pill-ask">Ask - 理解模式</span>）</span>
+        <button class="copy-btn" data-target="p-06-1">複製 Prompt</button>
+      </div>
+      <pre id="p-06-1">我想參考七龍珠官方範例網站（https://web.dragonball-api.com/），將角色圖鑑擴充成更完整的應用。
+請幫我分析 API 能支援的功能範圍，並整理出一份建議的功能清單與優先順序。</pre>
+    </div>
+    <div class="expected-label">預期 Bob 的回覆特徵</div>
+    <div class="expected">✓ 功能清單與你的觀察一致，並標示優先順序
+✓ 正確對應到 <code>characters</code>、<code>planets</code>、<code>transformations</code> 的端點與查詢參數
+✓ 指出資料問題，例如 <code>description</code> 為西班牙文、<code>ki</code> 是格式不一的字串</div>
+
+    <div class="tip-box" style="margin-top: 16px;">
+      <div>
+        <p><strong>想讓 Bob 幫你看網站？</strong>如果專案已安裝 <code>agent-browser</code> 技能，可以請 Bob 用它開啟參考網站並截圖描述。這仍屬唯讀操作，但請把它的描述與你自己的觀察核對，不要照單全收。</p>
+      </div>
+    </div>
+
+    <div class="prompt-block" style="margin-top: 24px;">
+      <div class="prompt-block-header">
+        <span class="prompt-block-label agent">Prompt 2 — 畫出要做的應用架構（<span class="pill pill-agent">Agent - 執行模式</span> + Excalidraw MCP）</span>
+        <button class="copy-btn" data-target="p-06-2">複製 Prompt</button>
+      </div>
+      <pre id="p-06-2">請使用白板繪圖工具（Excalidraw），根據我們討論的功能清單，畫出前端頁面架構與各功能模組之間的導覽關係圖。</pre>
+    </div>
+    <div class="expected-label">預期 Bob 的回覆特徵</div>
+    <div class="expected">✓ 調用 <code>mcp__excalidraw__read_me</code> 與 <code>mcp__excalidraw__create_view</code> 繪圖
+✓ 圖中有四個頁面、導覽箭頭與對應的 API 端點，以及資料層
+✓ 沒有建立任何程式檔案；這張圖可以直接拿來和同學討論</div>
+
+    <!-- 3. Step 2 -->
+    <h2 class="section-title" id="section-step2">步驟 2：規劃擴充任務（<span class="pill pill-plan">Plan - 規劃模式</span>）</h2>
+    <p class="section-desc">切換到 <strong>Plan - 規劃模式</strong>，把功能清單變成可以逐步驗收的任務。重點是「分階段」：每一階段結束都要能打開網頁驗證，而不是一次全部寫完才發現壞掉。</p>
+
+    <div class="prompt-block">
+      <div class="prompt-block-header">
+        <span class="prompt-block-label plan">Prompt 3 — 擬定擴充 Tech Spec（<span class="pill pill-plan">Plan - 規劃模式</span>）</span>
+        <button class="copy-btn" data-target="p-06-3">複製 Prompt</button>
+      </div>
+      <pre id="p-06-3">我想把現有的單頁角色圖鑑擴充為多功能應用（包含搜尋、篩選、角色詳情、星球與變身頁面）。
+請幫我擬定一份分階段的技術規格書（Tech Spec），確保每個階段完成後都能在瀏覽器中單獨驗收。請先輸出計畫即可。</pre>
+    </div>
+    <div class="expected-label">預期 Bob 的回覆特徵</div>
+    <div class="expected">✓ 產出 A 到 D 的階段拆解，每階段有明確驗收標準
+✓ 明確寫出「新譯名先確認才寫入」的流程，符合你在模組 03 建立的規則
+✓ 提出處理 <code>ki</code> 特殊值與 API 失敗的做法，並等待你確認</div>
+
+    <!-- 4. Step 3 -->
+    <h2 class="section-title" id="section-step3">步驟 3：分階段實作與驗證（<span class="pill pill-agent">Agent - 執行模式</span> + Rules + Skill）</h2>
+    <p class="section-desc">計畫確認後，切換到 <strong>Agent - 執行模式</strong>。<strong>不要一次丟出全部需求</strong>，分兩段實作，每段做完就打開網頁檢查。你在模組 03 建立的 Rules 會自動生效，不需要在 Prompt 重複。</p>
+
+    <div class="prompt-block">
+      <div class="prompt-block-header">
+        <span class="prompt-block-label agent">Prompt 4 — 階段 A 與 B：資料層與角色列表（<span class="pill pill-agent">Agent - 執行模式</span>）</span>
+        <button class="copy-btn" data-target="p-06-4">複製 Prompt</button>
+      </div>
+      <pre id="p-06-4">請依照 Tech Spec 的第一階段規劃，幫我實作資料串接模組與角色列表頁（支援搜尋、種族篩選與載入更多功能），完成後告訴我如何驗收成果。</pre>
+    </div>
+    <div class="expected-label">預期 Bob 的回覆特徵</div>
+    <div class="expected">✓ 建立 <code>api.js</code>，並更新 <code>index.html</code> 與 <code>translations.js</code>
+✓ 先列出新角色譯名請你確認，而不是直接寫入
+✓ 提供開啟與測試步驟；你打開網頁實際操作搜尋、篩選與載入更多，確認可用再進行下一段</div>
+
+    <div class="prompt-block" style="margin-top: 24px;">
+      <div class="prompt-block-header">
+        <span class="prompt-block-label agent">Prompt 5 — 階段 C 與 D：詳情、星球與變身（<span class="pill pill-agent">Agent - 執行模式</span>）</span>
+        <button class="copy-btn" data-target="p-06-5">複製 Prompt</button>
+      </div>
+      <pre id="p-06-5">第一階段已驗收通過，請繼續實作第二階段：加入角色詳情彈窗、星球列表與變身形態頁面，並加上頁面導覽列。</pre>
+    </div>
+    <div class="expected-label">預期 Bob 的回覆特徵</div>
+    <div class="expected">✓ 詳情頁以整理過的版面呈現，而不是原始 JSON
+✓ 導覽列可在四個頁面之間切換
+✓ 清楚列出修改的檔案與待你手動測試的項目</div>
+
+    <h3 style="font-size: 18px; font-weight: 600; margin: 32px 0 12px;">用你的 Skill 做資料驗證</h3>
+    <p style="font-size: 14px; color: #525252; margin-bottom: 12px;">模組 04 做的 <code>dragonball-qa</code> 在這裡派上用場：它是「API 的事實來源」，可以拿來核對你的網頁顯示是否正確。如果你還沒建立，可先回到模組 04 完成。</p>
+    <div class="prompt-block">
+      <div class="prompt-block-header">
+        <span class="prompt-block-label ask">Prompt 6 — 用 Skill 核對網頁資料（<span class="pill pill-ask">Ask - 理解模式</span>）</span>
+        <button class="copy-btn" data-target="p-06-6">複製 Prompt</button>
+      </div>
+      <pre id="p-06-6">我想核對目前網頁上呈現的角色資料是否與 API 原始資料完全一致。
+請幫我向 API 查詢實際數據並逐項檢查，回報是否有資料錯誤或遺漏。</pre>
+    </div>
+    <div class="expected-label">預期 Bob 的回覆特徵</div>
+    <div class="expected">✓ 實際呼叫 API 取得資料後再核對，而不是憑記憶回答
+✓ 逐項標示一致與不一致，並指出最可能的原因與檔案位置
+✓ 沒有修改任何檔案</div>
+
+    <!-- 5. Step 4 -->
+    <h2 class="section-title" id="section-step4">步驟 4：部署上線與成果展示（<span class="pill pill-agent">Agent - 執行模式</span>）</h2>
+    <p class="section-desc">你的 <code>dragonball/</code> 是純靜態網頁（HTML、CSS、JavaScript），所以部署很單純。調用 <code>deploy-to-vercel</code> 技能，把它變成一個公開網址：</p>
+
+    <div class="prompt-block">
+      <div class="prompt-block-header">
+        <span class="prompt-block-label agent">Prompt 7 — 部署上線（<span class="pill pill-agent">Agent - 執行模式</span>）</span>
+        <button class="copy-btn" data-target="p-06-7">複製 Prompt</button>
+      </div>
+      <pre id="p-06-7">我想把目前完成的七龍珠圖鑑網頁部署到Vercel，產出一個公開可分享的網址，請協助我完成部署。</pre>
+    </div>
+    <div class="expected-label">預期 Bob 的回覆特徵</div>
+    <div class="expected">✓ 調用 <code>deploy-to-vercel</code> 技能，並先列出上傳檔案清單
+✓ 需要登入時清楚告訴你步驟，不會要求你貼出密碼或金鑰
+✓ 回傳公開網址；你在手機或另一台電腦打開，確認角色與繁中內容都正常</div>
+
+    <div class="tip-box" style="margin-top: 16px;">
+      <div>
+        <p><strong>部署不順利？</strong>先檢查是否已安裝並登入 Vercel；公司或學校網路也可能擋住部署。若仍不行，可以請 Bob 改用其他靜態網頁發佈的技能（例如專案已安裝的 <code>here-now</code> 或 <code>publish-to-pages</code>），目標一樣是得到一個可以分享的網址。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size: 18px; font-weight: 600; margin: 32px 0 12px;">加分：做一份 3 分鐘成果簡報</h3>
+    <div class="prompt-block">
+      <div class="prompt-block-header">
+        <span class="prompt-block-label agent">Prompt 8 — 製作成果簡報（<span class="pill pill-agent">Agent - 執行模式</span>，選做）</span>
+        <button class="copy-btn" data-target="p-06-8">複製 Prompt</button>
+      </div>
+      <pre id="p-06-8">我想為這個七龍珠圖鑑專案製作一份 5 頁的 HTML 成果發表簡報，涵蓋開發流程、功能亮點與技術挑戰，請幫我生成簡報頁面。</pre>
+    </div>
+    <div class="expected-label">預期 Bob 的回覆特徵</div>
+    <div class="expected">✓ 調用 <code>frontend-slides</code> 技能產出 <code>presentation.html</code>
+✓ 內容與你實際完成的功能一致，沒有虛構的項目
+✓ 可以直接用瀏覽器全螢幕播放，用來向同學簡報</div>
+
+    <!-- 6. 排錯 -->
+    <h2 class="section-title" id="section-debug">服務暫時無法連線時</h2>
+    <p class="section-desc">這個工作坊依賴幾個線上服務。它們偶爾會很慢或暫時不可用，不是你的操作有誤：</p>
+
+    <table class="carbon-table">
+      <thead>
+        <tr>
+          <th style="width: 28%;">症狀</th>
+          <th style="width: 36%;">可能原因</th>
+          <th style="width: 36%;">處理方式</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>網頁一直轉圈或顯示錯誤，主控台出現網路錯誤</td><td><code>dragonball-api.com</code> 暫時無法連線，或你的網路擋住該網站</td><td>先在瀏覽器直接開 <code>https://dragonball-api.com/api/characters?limit=1</code>，看得到資料就是你的程式問題；看不到就稍後再試或換網路</td></tr>
+        <tr><td>卡片都出現，但圖片破圖</td><td>圖片網址載入失敗</td><td>請 Bob 為圖片加上載入失敗時的替代顯示，並確認這是外部圖片的問題</td></tr>
+        <tr><td>Excalidraw 不會畫圖，MCP 面板顯示中斷</td><td><code>mcp.excalidraw.com</code> 暫時無法連線</td><td>回到模組 05 的診斷步驟；來不及處理時，改請 Bob 用 Mermaid 圖畫出同樣的架構，不影響後續步驟</td></tr>
+        <tr><td>部署失敗</td><td>未登入、網路限制或專案內含不該上傳的檔案</td><td>依 Bob 的指示登入，並確認只部署 <code>dragonball/</code></td></tr>
+      </tbody>
+    </table>
+
+    <!-- 7. 各科系延伸 -->
+    <h2 class="section-title" id="section-dept">各科系延伸專題：為你的專業加一個功能</h2>
+    <p class="section-desc">完成基本版之後，每個科系選一個專題，在<strong>現有的 <code>dragonball/</code> 上新增一個功能</strong>，不要重寫整個專案。每張卡片都是 <strong>Agent - 執行模式</strong> Prompt，也適合當成課後自主挑戰。</p>
+
+    <div class="dept-grid">
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag green">綠能科技</span>
+          <strong class="dept-name">綠能與資訊科技</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> 專題：ki 能量儀表板</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>把 ki 當成能量數值，練習資料清洗、單位與視覺化。</p>
+          <p><strong>延伸方向：</strong>新增一個儀表板頁，並誠實標示所有假設。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-06-green">複製 Prompt</button>
+            </div>
+            <pre id="p-06-green">請在現有專案中擴充一個「能量數據儀表板」頁面：呈現戰力排行對數圖表與單位換算說明，完成後告訴我如何預覽。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag mis">資管</span>
+          <strong class="dept-name">資訊管理</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> 專題：資料品質與資料字典頁</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>資料治理是資管的核心，而這份 API 資料正好有許多品質問題。</p>
+          <p><strong>延伸方向：</strong>做一個資料品質檢查頁，並附上資料字典。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-06-mis">複製 Prompt</button>
+            </div>
+            <pre id="p-06-mis">請在現有專案中擴充一個「資料品質報告與資料字典」頁面：自動計算欄位缺失率、格式分佈與清洗規則，完成後告訴我如何預覽。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag cs">資工</span>
+          <strong class="dept-name">資訊工程</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> 專題：API 模組化、快取與測試</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>把「能跑」改成「可維護」，是資工的基本功。</p>
+          <p><strong>延伸方向：</strong>重構資料層，加入快取、重試與手動測試清單。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-06-cs">複製 Prompt</button>
+            </div>
+            <pre id="p-06-cs">我想為現有專案的資料串接層進行工程重構：加入本地快取、自動重試與錯誤保護機制，並提供測試驗證清單。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag zh">華語</span>
+          <strong class="dept-name">華語文</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> 專題：詞彙與拼音學習模式</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>圖鑑本身就是有趣的華語詞彙來源，適合做成學習工具。</p>
+          <p><strong>延伸方向：</strong>新增學習模式，並讓你確認每個詞彙的正確性。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-06-zh">複製 Prompt</button>
+            </div>
+            <pre id="p-06-zh">請在現有專案中擴充一個「華語詞彙學習與拼音測驗」頁面：包含可翻面詞彙卡與互動測驗功能，完成後告訴我如何預覽。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag chem">應用化學</span>
+          <strong class="dept-name">應用科學系化學組</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> 專題：週期表式分類頁</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>用熟悉的週期表排版，練習分類與資料呈現。</p>
+          <p><strong>延伸方向：</strong>把角色依種族與陣營排成格狀分類圖。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-06-chem">複製 Prompt</button>
+            </div>
+            <pre id="p-06-chem">請在現有專案中擴充一個「週期表式角色分類」頁面：以種族與陣營為二維座標，支援懸浮預覽角色詳細資訊，完成後告訴我如何預覽。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag phys">應用物理</span>
+          <strong class="dept-name">應用科學系物理組</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> 專題：數量級與倍數分析頁</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>ki 的數值跨越極大的數量級，正適合練習對數尺度與不確定度。</p>
+          <p><strong>延伸方向：</strong>分析角色之間的戰力倍數，並標示資料的不確定性。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-06-phys">複製 Prompt</button>
+            </div>
+            <pre id="p-06-phys">請在現有專案中擴充一個「戰力數量級與倍數分析」頁面：支援任意兩位角色的能量倍率計算與對數圖表比較，完成後告訴我如何預覽。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag biz">產業經營</span>
+          <strong class="dept-name">產業經營</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> 專題：產品介紹與 MVP 指標頁</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>把專案當成產品，練習定位、使用者與成效指標。</p>
+          <p><strong>延伸方向：</strong>新增「關於這個產品」頁，並設計可追蹤的 MVP 指標。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-06-biz">複製 Prompt</button>
+            </div>
+            <pre id="p-06-biz">請在現有專案中擴充一個「產品介紹與 MVP 成效指標」頁面：闡述產品定位、核心功能亮點與成效追蹤指標，完成後告訴我如何預覽。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag mkt">數位行銷</span>
+          <strong class="dept-name">產業管理與數位行銷</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> 專題：分享卡片與 SEO 設定</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>作品要被看見，分享時的樣子與搜尋時的描述都很重要。</p>
+          <p><strong>延伸方向：</strong>讓每位角色有可分享的網址與預覽資訊。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-06-mkt">複製 Prompt</button>
+            </div>
+            <pre id="p-06-mkt">請為現有專案加入「社群分享卡片與 SEO 最佳化」設定：包含獨立角色分享連結、Meta 標籤與一鍵複製文案功能，完成後告訴我如何預覽。</pre>
+          </div>
+        </div>
+      </details>
+
+    </div>
+
+    <!-- 8. 驗收清單 -->
+    <h2 class="section-title" id="section-checklist">自我檢驗清單</h2>
+    <div style="background: #edf4ff; border: 1px solid #d0e2ff; padding: 24px; margin-bottom: 32px;">
+      <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 12px; color: #0043ce;">✅ 課堂技能自我檢驗清單（Checklist）：</h3>
+      <ul style="font-size: 14px; color: #161616; padding-left: 20px; line-height: 1.8;">
+        <li>[ ] 我能分辨 <strong>Ask - 理解模式</strong>、<strong>Plan - 規劃模式</strong>、<strong>Agent - 執行模式</strong> 三種模式，並知道每個階段該用哪一個。</li>
+        <li>[ ] 我在 <code>.bob/rules/</code> 建立了規則，並看到它讓 Bob 的輸出更一致。</li>
+        <li>[ ] 我用 <code>/create-skill</code> 建立了 <code>dragonball-qa</code>，並用它核對過網頁資料。</li>
+        <li>[ ] 我用 Excalidraw MCP 畫過架構圖，也知道如何到 mcpservers.org 找更多工具。</li>
+        <li>[ ] 我的 <code>dragonball/</code> 有全部角色、搜尋、詳情、星球與變身頁，文字是繁體中文。</li>
+        <li>[ ] 我把網頁部署成公開網址，並在另一台裝置打開過。</li>
+        <li>[ ] 我完成了一個屬於自己科系的延伸專題。</li>
+      </ul>
+    </div>
+
+    <div class="cta-banner">
+      <h3>🎉 恭喜完成全套 AI Agents 工作坊！</h3>
+      <p>從讀懂一份 API 文件，到做出並部署一個完整的網頁應用，你已經走過一次完整的開發循環。點擊下方按鈕返回教材總覽首頁，複習所有章節：</p>
+      <p style="margin-top:14px">
+        <a href="index.html" class="cta-link">← 返回工作坊教材總覽首頁</a>
+      </p>
+    </div>
+
+  </main>
+
+  <footer>
+    <span>Made with IBM Bob</span>
+  </footer>
+
+  <script src="workshop.js"></script>
+</body>
+</html>

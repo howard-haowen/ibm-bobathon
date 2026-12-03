@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05 外部連接：用 Excalidraw MCP 畫出 API 架構，並探索更多 MCP Server — AI Agents 工作流工作坊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="workshop.css">
+</head>
+<body>
+
+  <div class="utility-bar">IBM Bob · AI Agents 工作流工作坊 · 模組 05 外部連接</div>
+
+  <nav class="top-nav">
+    <a class="logo" href="index.html">IBM <span>Bob</span></a>
+    <a class="back-link" href="index.html">← 回索引</a>
+  </nav>
+
+  <main class="page-content">
+
+    <div class="hero">
+      <p class="hero-eyebrow">工作坊教材 · 模組 05 · 下午進階架構</p>
+      <span class="scenario-tag">主線專案：把 API 架構畫成圖，並找到更多工具</span>
+      <h1>外部連接與即時資料（MCP）：<br>Model Context Protocol 開放架構與跨平台實戰</h1>
+      <p>AI 的訓練數據有時間截止點，無法得知今天的即時新聞，也無法直接操作外部的繪圖工具或日曆。<strong>MCP（Model Context Protocol）</strong>是由業界推動的通用開放協議，讓 AI 能夠以標準化介面安全調用外部工具與即時資料庫。本單元用 <strong>Excalidraw MCP</strong> 把七龍珠 API 的架構畫成圖，並教你到 <a href="https://mcpservers.org/zh-TW/" target="_blank" rel="noopener">mcpservers.org</a> 找到更多可用的 MCP Server！</p>
+    </div>
+
+    <!-- IBM Bob 的四大核心支柱 -->
+    <div style="background: #fbfbfb; border: 1px solid #e0e0e0; padding: 20px 24px; margin-bottom: 32px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h3 style="font-size: 16px; font-weight: 600; margin: 0; color: #161616;">IBM Bob 的四大核心支柱</h3>
+        <span style="font-size: 12px; color: #525252;">點擊可直接切換至各模組教材</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;">
+        <a href="02-bob-modes.html" style="display: block; border-top: 4px solid #0f62fe; border: 1px solid #e0e0e0; padding: 14px 16px; background: #fff; text-decoration: none; color: inherit; border-radius: 2px; transition: border-color 0.2s;">
+          <div style="font-size: 11px; font-weight: 700; color: #0043ce; text-transform: uppercase; margin-bottom: 4px;">Pillar 1</div>
+          <div style="font-size: 15px; font-weight: 600; color: #161616; margin-bottom: 4px;">Modes（模式） →</div>
+          <div style="font-size: 12px; color: #525252; line-height: 1.4;">Ask - 理解模式 / Plan - 規劃模式 / Agent - 執行模式 權限劃分與任務協作</div>
+        </a>
+
+        <a href="03-bob-rules.html" style="display: block; border-top: 4px solid #da1e28; border: 1px solid #e0e0e0; padding: 14px 16px; background: #fff; text-decoration: none; color: inherit; border-radius: 2px; transition: border-color 0.2s;">
+          <div style="font-size: 11px; font-weight: 700; color: #da1e28; text-transform: uppercase; margin-bottom: 4px;">Pillar 2</div>
+          <div style="font-size: 15px; font-weight: 600; color: #161616; margin-bottom: 4px;">Rules（規則） →</div>
+          <div style="font-size: 12px; color: #525252; line-height: 1.4;">持久化行為約束、品質護欄與團隊標準</div>
+        </a>
+
+        <a href="04-bob-skills.html" style="display: block; border-top: 4px solid #8a3ffc; border: 1px solid #e0e0e0; padding: 14px 16px; background: #fff; text-decoration: none; color: inherit; border-radius: 2px; transition: border-color 0.2s;">
+          <div style="font-size: 11px; font-weight: 700; color: #6929c4; text-transform: uppercase; margin-bottom: 4px;">Pillar 3</div>
+          <div style="font-size: 15px; font-weight: 600; color: #161616; margin-bottom: 4px;">Skills（技能） →</div>
+          <div style="font-size: 12px; color: #525252; line-height: 1.4;">隨用隨載的領域工作流與 SOP 封裝</div>
+        </a>
+
+        <a href="05-bob-mcp.html" style="display: block; border-top: 4px solid #0f62fe; border: 1px solid #0f62fe; padding: 14px 16px; background: #edf5ff; text-decoration: none; color: inherit; border-radius: 2px;">
+          <div style="font-size: 11px; font-weight: 700; color: #0043ce; text-transform: uppercase; margin-bottom: 4px;">Pillar 4 · 本單元</div>
+          <div style="font-size: 15px; font-weight: 600; color: #0f62fe; margin-bottom: 4px;">MCP（協議）</div>
+          <div style="font-size: 12px; color: #525252; line-height: 1.4;">連接外部工具、繪圖與即時資料源</div>
+        </a>
+      </div>
+    </div>
+
+    <nav class="toc" aria-label="目錄">
+      <div class="toc-title">本頁目錄</div>
+      <ol>
+        <li><a href="#section-arch">什麼是 MCP？</a><span class="toc-sub">— Host、Client 與 Server 架構</span></li>
+        <li><a href="#section-config">配置檔案解析</a><span class="toc-sub">— .bob/mcp.json 格式說明</span></li>
+        <li><a href="#section-pitfalls">跨平台環境設定避坑指南</a><span class="toc-sub">— macOS vs Windows GUI PATH</span></li>
+        <li><a href="#section-servers">三大實用 MCP Server 實戰演練</a><span class="toc-sub">— 即時新聞、Excalidraw 繪圖、Workspace</span></li>
+        <li><a href="#section-debug">連線診斷與排錯流程</a><span class="toc-sub">— 解決「已中斷連線」</span></li>
+        <li><a href="#section-discover">探索更多 MCP Server</a><span class="toc-sub">— 到 mcpservers.org 找工具</span></li>
+        <li><a href="#section-dept">各科系延伸</a><span class="toc-sub">— 為你的專業找到合適的 MCP</span></li>
+        <li><a href="#section-takehome">課外延伸挑戰</a><span class="toc-sub">— 設計你的外部工具組合</span></li>
+      </ol>
+    </nav>
+
+
+    <!-- 1. 什麼是 MCP -->
+    <h2 class="section-title" id="section-arch">1. 什麼是 MCP？開放代理協議架構</h2>
+    <p class="section-desc">MCP 就如同 AI 世界的「USB Type-C 接口」。過去每個工具都要為不同 AI 寫專用外掛；現在只要工具支援 MCP，所有支援 MCP 的 Agent（包含 IBM Bob）都能直接隨插即用！</p>
+
+    <div style="background: #edf4ff; border: 2px solid #0f62fe; padding: 24px; margin-bottom: 32px;">
+      <h3 style="font-size: 18px; color: #0043ce; font-weight: 600; margin-bottom: 12px;">🔌 MCP 三層協同架構：</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+        <div style="background: #fff; padding: 16px; border: 1px solid #d0e2ff;">
+          <div style="font-size: 11px; font-weight: 700; color: #0043ce; text-transform: uppercase;">層級 1</div>
+          <h4 style="font-size: 16px; margin: 4px 0 8px;">Host / Client（Bob）</h4>
+          <p style="font-size: 13px; color: #525252;">發起連線、解析 Tool Definitions 並根據使用者對話決定何時調用工具。</p>
+        </div>
+        <div style="background: #fff; padding: 16px; border: 1px solid #d0e2ff;">
+          <div style="font-size: 11px; font-weight: 700; color: #0043ce; text-transform: uppercase;">層級 2</div>
+          <h4 style="font-size: 16px; margin: 4px 0 8px;">Protocol（JSON-RPC）</h4>
+          <p style="font-size: 13px; color: #525252;">透過 STDIO（標準輸入輸出）或 Streamable HTTP 交換結構化資料與呼叫指令。</p>
+        </div>
+        <div style="background: #fff; padding: 16px; border: 1px solid #d0e2ff;">
+          <div style="font-size: 11px; font-weight: 700; color: #0043ce; text-transform: uppercase;">層級 3</div>
+          <h4 style="font-size: 16px; margin: 4px 0 8px;">MCP Server（工具端）</h4>
+          <p style="font-size: 13px; color: #525252;">實際執行抓取新聞、檢索論文、讀取資料庫等操作並回傳結果。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 配置檔案解析 -->
+    <h2 class="section-title" id="section-config">2. 配置檔案解析：.bob/mcp.json</h2>
+    <div class="path-badge"><span class="pb-label">專案配置路徑</span><span>.bob/mcp.json</span></div>
+    <p class="section-desc">在專案根目錄下的 <code>.bob/mcp.json</code> 中定義需要連線的 MCP Servers。依 Server 的運作方式，有兩種寫法：</p>
+
+    <pre class="code-block">{
+  "mcpServers": {
+    "rss-reader": {
+      "command": "/opt/homebrew/bin/npx",
+      "args": ["-y", "rss-reader-mcp"],
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      }
+    },
+    "excalidraw": {
+      "url": "https://mcp.excalidraw.com",
+      "disabled": false
+    },
+    "workspacemcp": {
+      "type": "streamable-http",
+      "url": "http://localhost:8000/mcp"
+    }
+  }
+}</pre>
+
+    <table class="carbon-table" style="margin-top: 16px;">
+      <thead>
+        <tr>
+          <th style="width: 22%;">寫法</th>
+          <th style="width: 38%;">代表欄位</th>
+          <th style="width: 40%;">說明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>本機啟動（STDIO）</strong></td>
+          <td><code>command</code>、<code>args</code>、<code>env</code></td>
+          <td>Bob 在你的電腦上啟動一個程式（如 <code>rss-reader</code>）。需要處理 PATH 問題（見下一節）。</td>
+        </tr>
+        <tr>
+          <td><strong>遠端連線</strong></td>
+          <td><code>url</code>（可搭配 <code>type</code>）</td>
+          <td>Bob 直接連到網路上已經在運作的 Server（如 <code>excalidraw</code>）。不需要安裝任何東西，也沒有 PATH 問題。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="tip-box" style="margin-top: 16px;">
+      <div>
+        <p><strong>啟用與停用：</strong>每個 Server 都可以加上 <code>"disabled": true</code> 暫時停用，改成 <code>false</code>（或移除這個欄位）就會啟用。改完設定後，請到 Bob 的 MCP 面板按「重新整理」。</p>
+      </div>
+    </div>
+
+    <!-- 3. 跨平台避坑指南 -->
+    <h2 class="section-title" id="section-pitfalls">3. 跨平台環境設定避坑指南（極重要！）</h2>
+    <p class="section-desc">許多初學者常遇到 MCP 面板顯示<strong>「已中斷連線」</strong>。這是因為 Bob 是 GUI 視窗應用程式，<strong>預設不會繼承你在 Terminal 終端機中設定的 <code>PATH</code></strong>！請依作業系統嚴格遵守以下規範：</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 32px;">
+      <div style="border-top: 4px solid #0f62fe; border: 1px solid #e0e0e0; border-top-width: 4px; padding: 20px; background: #fff;">
+        <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">🍎 macOS 設定守則</h3>
+        <ul style="font-size: 13px; color: #525252; padding-left: 18px; line-height: 1.6;">
+          <li><code>command</code> <strong>必須使用絕對路徑</strong>，不可只寫 <code>npx</code>！</li>
+          <li>Apple Silicon（M1/M2/M3/M4）：<code>/opt/homebrew/bin/npx</code></li>
+          <li>Intel Mac：<code>/usr/local/bin/npx</code></li>
+          <li>必須補上 <code>env.PATH</code>（包含 <code>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</code>）。</li>
+          <li><code>args</code> 一律包含 <code>-y</code>，避免 npx 等待使用者互動確認而卡死。</li>
+        </ul>
+      </div>
+
+      <div style="border-top: 4px solid #0043ce; border: 1px solid #e0e0e0; border-top-width: 4px; padding: 20px; background: #fff;">
+        <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">🪟 Windows 設定守則</h3>
+        <ul style="font-size: 13px; color: #525252; padding-left: 18px; line-height: 1.6;">
+          <li>Windows 上的 <code>npx</code> 實為 <code>npx.cmd</code>，<strong>必須透過 <code>cmd /c</code> 呼叫</strong>！</li>
+          <li><code>command</code> 設定為 <code>cmd</code>。</li>
+          <li><code>args</code> 開頭固定為 <code>["/c", "npx", "-y", "..."]</code>。</li>
+          <li>JSON 內的 Windows 反斜線路徑必須寫成雙反斜線 <code>\\</code>（如 <code>C:\\Program Files\\nodejs</code>）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 4. 三大實戰演練 -->
+    <h2 class="section-title" id="section-servers">4. 三大實用 MCP Server 實戰演練</h2>
+
+    <!-- Server 1: rss-reader -->
+    <h3 style="font-size: 18px; font-weight: 600; margin: 32px 0 12px; color: #0043ce;">實戰 1：rss-reader — 獲取最新即時新聞與產業情報</h3>
+    <div class="prompt-block">
+      <div class="prompt-block-header">
+        <span class="prompt-block-label ask">Prompt — 抓取即時 RSS 科技新聞（<span class="pill pill-ask">Ask - 理解模式</span>）</span>
+        <button class="copy-btn" data-target="p-mcp-rss">複製 Prompt</button>
+      </div>
+      <pre id="p-mcp-rss">使用新聞工具 rss-reader 查詢中央社最新發布的 AI 科技即時新聞，列出最新 3 則報導的標題、發佈日期與重點摘要。</pre>
+    </div>
+    <div class="expected-label">預期 Bob 的回覆特徵</div>
+    <div class="expected">✓ 自動調用 <code>mcp__rss-reader__fetch_feed_entries</code> 工具取得最新 Feed
+✓ 結構化整理新聞標題、發佈時間與 2 句話摘要
+✓ 詢問你是否要進一步深入閱讀其中某一篇文章的全文</div>
+
+    <!-- Server 2: excalidraw -->
+    <h3 style="font-size: 18px; font-weight: 600; margin: 32px 0 12px; color: #6929c4;">實戰 2：excalidraw — 把七龍珠 API 架構畫成圖</h3>
+    <p style="font-size: 14px; color: #525252; margin-bottom: 12px;">Excalidraw 是手繪風格的白板繪圖工具。它的 MCP Server 是<strong>遠端連線型</strong>（<code>https://mcp.excalidraw.com</code>），不用安裝任何東西。本專案的 <code>.bob/mcp.json</code> 已經設定好，狀態是啟用。</p>
+
+    <div class="tip-box">
+      <div>
+        <p><strong>先確認連線：</strong>在 Bob 的 MCP 面板按「重新整理」，確認 <code>excalidraw</code> 顯示已連線。它提供的工具包括 <code>read_me</code>（讀取繪圖格式說明）與 <code>create_view</code>（畫出圖形）。如果顯示中斷連線，可以先把 <code>url</code> 改成 <code>https://mcp.excalidraw.com/mcp</code> 再試一次。</p>
+      </div>
+    </div>
+
+    <div class="prompt-block" style="margin-top: 16px;">
+      <div class="prompt-block-header">
+        <span class="prompt-block-label agent">Prompt A — 畫出 API 資源關係圖（<span class="pill pill-agent">Agent - 執行模式</span>）</span>
+        <button class="copy-btn" data-target="p-mcp-exc">複製 Prompt</button>
+      </div>
+      <pre id="p-mcp-exc">使用 Excalidraw MCP 幫我畫一張七龍珠 API (https://dragonball-api.com/api-docs)的資源關係圖，以繁體中文清楚呈現角色、星球與變身之間的關聯與核心欄位。完成後把圖上傳到 excalidraw.com，並用預設瀏覽器打開。</pre>
+    </div>
+    <div class="expected-label">預期 Bob 的回覆特徵</div>
+    <div class="expected">✓ 先調用 <code>mcp__excalidraw__read_me</code>，再調用 <code>mcp__excalidraw__create_view</code> 繪圖
+✓ 產出手繪風格的關係圖，包含三個方塊與兩條關聯箭頭
+✓ 以繁體中文說明圖的內容；顯示方式依 Bob 版本而定，若沒看到圖形，請 Bob 說明圖形出現在哪裡</div>
+
+    <div class="prompt-block" style="margin-top: 24px;">
+      <div class="prompt-block-header">
+        <span class="prompt-block-label agent">Prompt B — 畫出你的網頁應用架構圖（<span class="pill pill-agent">Agent - 執行模式</span>）</span>
+        <button class="copy-btn" data-target="p-mcp-exc-2">複製 Prompt</button>
+      </div>
+      <pre id="p-mcp-exc-2">請根據我們目前的七龍珠角色圖鑑專案架構，使用 Excalidraw 畫出一張系統架構與資料流程圖，呈現瀏覽器、本地檔案與外部 API 之間的調用順序。</pre>
+    </div>
+    <div class="expected-label">預期 Bob 的回覆特徵</div>
+    <div class="expected">✓ 先實際讀取 <code>dragonball/</code> 內的檔案，再繪圖
+✓ 圖中元件與你的檔案一致，並用編號箭頭呈現資料流程
+✓ 如果你還沒完成模組 02，Bob 會回報找不到該資料夾，可以先回頭完成，或改用 Prompt A</div>
+
+    <!-- Server 3: workspace -->
+    <h3 style="font-size: 18px; font-weight: 600; margin: 32px 0 12px; color: #0e6027;">實戰 3：Streamable HTTP MCP — 跨網路微服務整合</h3>
+    <p style="font-size: 14px; color: #525252; margin-bottom: 12px;">除了本地命令列啟動的 STDIO MCP，Bob 也支援透過 <code>type: "streamable-http"</code> 連接本機或雲端運行的微服務 API（如 Google Workspace MCP），實現跨應用資料協同！</p>
+
+    <!-- 5. 除錯診斷 -->
+    <h2 class="section-title" id="section-debug">5. 連線診斷與排錯流程（Troubleshooting）</h2>
+    <div class="tip-box">
+      <div>
+        <p><strong>🛠️ 當 MCP 面板顯示「已中斷連線」時的 4 步排錯法：</strong></p>
+        <ol style="font-size: 13px; color: #525252; padding-left: 18px; line-height: 1.6; margin-top: 6px;">
+          <li><strong>確認路徑：</strong>macOS 終端機執行 <code>which npx</code>，確認路徑是否與 <code>.bob/mcp.json</code> 完全相符。</li>
+          <li><strong>確認套件可執行：</strong>在終端機手動執行一次 <code>npx -y rss-reader-mcp</code>，確認無 npm 權限報錯。</li>
+          <li><strong>驗證 JSON 語法：</strong>使用 <code>jq . .bob/mcp.json</code> 確認無逗號遺漏或反斜線語法錯誤。</li>
+          <li><strong>重新整理面板：</strong>在 Bob 的 MCP 面板中點擊「重新整理（Refresh）」重啟連線。</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 6. 探索更多 MCP Server -->
+    <h2 class="section-title" id="section-discover">6. 探索更多 MCP Server：到 mcpservers.org 找工具</h2>
+    <p class="section-desc">MCP 的價值在於生態系。除了本單元用到的三個，還有大量社群與官方提供的 Server。<a href="https://mcpservers.org/zh-TW/" target="_blank" rel="noopener"><strong>mcpservers.org（繁體中文版）</strong></a>是整理這些 Server 的目錄網站，你可以用頁面上的分類與搜尋功能，找到符合需求的工具。</p>
+
+    <div class="callout">
+      <strong>小提醒：</strong>該網站可能會要求先通過「確認你是真人」的驗證。請在<strong>你自己的瀏覽器</strong>中瀏覽，找到想用的 Server 之後，再把它的連結貼給 Bob，不要請 Bob 代替你瀏覽整個目錄網站。
+    </div>
+
+    <h3 style="font-size: 18px; font-weight: 600; margin: 24px 0 12px;">挑選 MCP Server 前，先看這 5 件事</h3>
+    <table class="carbon-table">
+      <thead>
+        <tr>
+          <th style="width: 25%;">檢查項目</th>
+          <th style="width: 40%;">要看什麼</th>
+          <th style="width: 35%;">為什麼重要</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>運作方式</strong></td><td>是本機啟動（<code>command</code>）還是遠端連線（<code>url</code>）</td><td>決定 <code>.bob/mcp.json</code> 怎麼寫、要不要處理 PATH</td></tr>
+        <tr><td><strong>需要的金鑰</strong></td><td>是否需要 API Key 或登入</td><td>金鑰不要貼在對話或公開的 Git 專案中</td></tr>
+        <tr><td><strong>來源可信度</strong></td><td>官方提供，還是社群個人維護？有沒有原始碼與更新紀錄</td><td>MCP Server 會以你的權限執行動作，要慎選</td></tr>
+        <tr><td><strong>作業系統支援</strong></td><td>支援 macOS、Windows 還是只有其中一個</td><td>避免裝了才發現不能用</td></tr>
+        <tr><td><strong>會做什麼事</strong></td><td>工具清單：只讀取，還是會寫入、刪除、發送</td><td>權限越大，風險越高</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size: 18px; font-weight: 600; margin: 24px 0 12px;">安全的加入流程：先讓 <strong>Ask - 理解模式</strong>評估，你確認後才設定</h3>
+    <div class="prompt-block">
+      <div class="prompt-block-header">
+        <span class="prompt-block-label ask">Prompt — 評估一個 MCP Server（<span class="pill pill-ask">Ask - 理解模式</span>）</span>
+        <button class="copy-btn" data-target="p-mcp-eval">複製 Prompt</button>
+      </div>
+      <pre id="p-mcp-eval">我想在專案中串接一個外部工具（MCP Server）：
+（貼上你找到的 MCP 服務網址或名稱）
+
+請幫我評估它的功能用途、所需的連線類型與設定方式，並提醒是否有安全權限上的注意事項。</pre>
+    </div>
+    <div class="expected-label">預期 Bob 的回覆特徵</div>
+    <div class="expected">✓ 整理出工具清單與每個工具的影響範圍（只讀或會寫入）
+✓ 判斷運作方式並產出符合專案規範的 <code>.bob/mcp.json</code> 設定片段
+✓ 明確列出風險與需要你自行確認的事項，不會自行修改任何檔案</div>
+
+    <p style="font-size: 14px; color: #525252; margin-top: 16px;">你確認評估內容沒問題後，再切換到 <strong>Agent - 執行模式</strong>請 Bob 把設定寫入 <code>.bob/mcp.json</code>，接著在 MCP 面板按「重新整理」，並用一個簡單的 Prompt 測試它能否被調用。</p>
+
+    <!-- 7. 各科系延伸 -->
+    <h2 class="section-title" id="section-dept">7. 各科系延伸：為你的專業找到合適的 MCP</h2>
+    <p class="section-desc">每張卡片給你<strong>在 mcpservers.org 搜尋的關鍵字方向</strong>，以及一個 <span class="pill pill-ask">Ask - 理解模式</span> Prompt，用來規劃「這類 MCP 能怎麼加強你的七龍珠專案」。網站上實際有哪些 Server，以你看到的為準，找到後再搭配上一節的評估 Prompt 使用。</p>
+
+    <div class="dept-grid">
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag green">綠能科技</span>
+          <strong class="dept-name">綠能與資訊科技</strong>
+          <span class="dept-hook"><span class="pill pill-ask">Ask - 理解模式</span> 搜尋方向：天氣、時間序列資料庫</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>能源與環境應用需要即時數據，儀表板也需要地方存放與查詢資料。</p>
+          <p><strong>延伸方向：</strong>先規劃需要哪類 MCP，再去目錄網站找。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label ask">Ask - 理解模式 Prompt</span>
+              <button class="copy-btn" data-target="p-05-green">複製 Prompt</button>
+            </div>
+            <pre id="p-05-green">我想為目前的能量儀表板專案擴充外部即時環境數據或時間序列資料庫。
+請推薦適合搜尋的 MCP 服務類型與關鍵字，並說明如何進行權限控制。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag mis">資管</span>
+          <strong class="dept-name">資訊管理</strong>
+          <span class="dept-hook"><span class="pill pill-ask">Ask - 理解模式</span> 搜尋方向：資料庫、試算表</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>資料庫與試算表是管理資訊系統的核心，連上 MCP 後可以用自然語言查詢。</p>
+          <p><strong>延伸方向：</strong>規劃把 API 資料落地到資料庫，並評估權限風險。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label ask">Ask - 理解模式 Prompt</span>
+              <button class="copy-btn" data-target="p-05-mis">複製 Prompt</button>
+            </div>
+            <pre id="p-05-mis">我想把外部 API 資料落地存入本地資料庫，並讓 Bob 能透過自然語言查詢。
+請幫我規劃適合的資料庫 MCP 連接架構，並說明如何設定唯讀權限防範資料風險。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag cs">資工</span>
+          <strong class="dept-name">資訊工程</strong>
+          <span class="dept-hook"><span class="pill pill-ask">Ask - 理解模式</span> 搜尋方向：GitHub、瀏覽器自動化</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>版本控制與自動化測試是開發日常，MCP 能讓 Bob 直接協助這些流程。</p>
+          <p><strong>延伸方向：</strong>規劃讓 Bob 管理專案與測試網頁的 MCP 組合。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label ask">Ask - 理解模式 Prompt</span>
+              <button class="copy-btn" data-target="p-05-cs">複製 Prompt</button>
+            </div>
+            <pre id="p-05-cs">我想為專案整合 Git/GitHub 版本控制與瀏覽器端自動化測試的 MCP 工具。
+請推薦適合的 MCP 服務類型與安全授權配置原則。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag zh">華語</span>
+          <strong class="dept-name">華語文</strong>
+          <span class="dept-hook"><span class="pill pill-ask">Ask - 理解模式</span> 搜尋方向：筆記、字典、語言</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>你的成果是教材與詞彙，整理在筆記系統裡才方便累積與複習。</p>
+          <p><strong>延伸方向：</strong>規劃把詞彙卡自動整理進筆記工具的 MCP。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label ask">Ask - 理解模式 Prompt</span>
+              <button class="copy-btn" data-target="p-05-zh">複製 Prompt</button>
+            </div>
+            <pre id="p-05-zh">我想把產出的詞彙教學卡自動同步至筆記軟體（如 Obsidian 或 Notion）。
+請推薦適合串接的筆記型 MCP Server，並設計結構化的筆記寫入範本。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag chem">應用化學</span>
+          <strong class="dept-name">應用科學系化學組</strong>
+          <span class="dept-hook"><span class="pill pill-ask">Ask - 理解模式</span> 搜尋方向：科學資料庫、論文</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>科學研究離不開文獻與資料庫，MCP 能讓 Bob 直接查找與引用。</p>
+          <p><strong>延伸方向：</strong>規劃把「分類與科學記號」的做法連結到真實的科學資料來源。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label ask">Ask - 理解模式 Prompt</span>
+              <button class="copy-btn" data-target="p-05-chem">複製 Prompt</button>
+            </div>
+            <pre id="p-05-chem">我想將視覺化排版延伸到真實化學文獻與科學數據檢索。
+請推薦適合查找論文與化合物資料庫的 MCP 整合方案，並說明如何驗證資料真實性。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag phys">應用物理</span>
+          <strong class="dept-name">應用科學系物理組</strong>
+          <span class="dept-hook"><span class="pill pill-ask">Ask - 理解模式</span> 搜尋方向：計算、論文、圖表</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>估算與推導需要可靠的計算與文獻，不能全靠 AI 的記憶。</p>
+          <p><strong>延伸方向：</strong>規劃用 MCP 補足計算驗證與文獻查找。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label ask">Ask - 理解模式 Prompt</span>
+              <button class="copy-btn" data-target="p-05-phys">複製 Prompt</button>
+            </div>
+            <pre id="p-05-phys">我想透過專門的計算工具或學術文獻 MCP，為數值分析建立「獨立驗算」流程。
+請推薦適合的科學計算與文獻查詢 MCP 組合。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag biz">產業經營</span>
+          <strong class="dept-name">產業經營</strong>
+          <span class="dept-hook"><span class="pill pill-ask">Ask - 理解模式</span> 搜尋方向：試算表、專案管理</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>企劃的數據多半放在試算表或專案管理工具，連上 MCP 就能讓 Bob 直接協助整理。</p>
+          <p><strong>延伸方向：</strong>規劃把企劃內容與追蹤清單同步到你慣用的工具。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label ask">Ask - 理解模式 Prompt</span>
+              <button class="copy-btn" data-target="p-05-biz">複製 Prompt</button>
+            </div>
+            <pre id="p-05-biz">我想把產品企劃與任務進度同步到雲端試算表或專案看板（如 Google Sheets、Jira）。
+請推薦適合的協同管理 MCP 服務，並規劃任務追蹤表的欄位格式。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag mkt">數位行銷</span>
+          <strong class="dept-name">產業管理與數位行銷</strong>
+          <span class="dept-hook"><span class="pill pill-ask">Ask - 理解模式</span> 搜尋方向：分析、設計、社群</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>行銷成效要靠數據判斷，素材製作也離不開設計工具。</p>
+          <p><strong>延伸方向：</strong>規劃用 MCP 串連數據分析與素材製作，並注意對外發佈的風險。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label ask">Ask - 理解模式 Prompt</span>
+              <button class="copy-btn" data-target="p-05-mkt">複製 Prompt</button>
+            </div>
+            <pre id="p-05-mkt">我想串接社群分析與視覺設計工具的 MCP Server 協助行銷推廣。
+請推薦適合的數據分析與設計 MCP，並說明如何設置安全審核避免未授權自動發佈。</pre>
+          </div>
+        </div>
+      </details>
+
+    </div>
+
+    <!-- 8. 課外發想 -->
+    <h2 class="section-title" id="section-takehome">8. 課外延伸挑戰（Take-Home Challenges）</h2>
+    <p class="section-desc">探索無限的 MCP 開放生態系：</p>
+
+    <div style="background: #f4f4f4; border-left: 4px solid #198038; padding: 20px 24px; margin-bottom: 32px;">
+      <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 12px; color: #161616;">🌐 MCP 應用創意發想：</h3>
+      <ol style="font-size: 14px; color: #525252; padding-left: 20px; line-height: 1.7;">
+        <li><strong>更多圖：</strong>用 Excalidraw MCP 畫出你的專案頁面線框圖、資料表關係圖，或一份給同學看的操作流程圖。</li>
+        <li><strong>GitHub 專案管家：</strong>連接 GitHub MCP，讓 Bob 能直接為你的七龍珠專案建立 Issue、查詢最新 Commit 紀錄。</li>
+        <li><strong>本地資料庫查詢：</strong>連接 SQLite / PostgreSQL MCP，把角色資料存進資料庫，讓 Bob 以自然語言查詢。</li>
+        <li><strong>自己找一個：</strong>到 mcpservers.org 挑一個與你專業相關的 Server，用上面的評估 Prompt 做一份評估，與同學分享你的結論。</li>
+      </ol>
+    </div>
+
+    <div class="cta-banner">
+      <h3>下一步：跨領域綜合端到端實戰！</h3>
+      <p>現在你已經完整掌握了 Modes、Rules、Skills 與 MCP 四大支柱！下一模組我們將把角色圖鑑擴充成包含角色、星球、變身與搜尋的完整應用，再部署上線！</p>
+      <p style="margin-top:14px">
+        <a href="06-integrated-practice.html" class="cta-link">前進模組 06：整合實戰與雲端發佈 →</a>
+      </p>
+    </div>
+
+  </main>
+
+  <footer>
+    <span>Made with IBM Bob</span>
+  </footer>
+
+  <script src="workshop.js"></script>
+</body>
+</html>
