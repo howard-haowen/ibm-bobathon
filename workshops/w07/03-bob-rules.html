@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03 行為規範：用 Rules 固定七龍珠專案的譯名、API 與前端標準 — AI Agents 工作流工作坊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="workshop.css">
+</head>
+<body>
+
+  <div class="utility-bar">IBM Bob · AI Agents 工作流工作坊 · 模組 03 行為規範</div>
+
+  <nav class="top-nav">
+    <a class="logo" href="index.html">IBM <span>Bob</span></a>
+    <a class="back-link" href="index.html">← 回索引</a>
+  </nav>
+
+  <main class="page-content">
+
+    <div class="hero">
+      <p class="hero-eyebrow">工作坊教材 · 模組 03 · 上午核心機制</p>
+      <span class="scenario-tag">主線專案：把「每次都要叮嚀」寫成 Rules</span>
+      <h1>行為規範系統（Rules）：<br>持久化約束、品質護欄與團隊標準化</h1>
+      <p>在模組 02，你很可能每次都要重複叮嚀：「請用繁體中文」、「Freezer 要翻成弗利沙」、「不要順手重寫整個頁面」。<strong>Rules（規則系統）</strong>是存放於專案中的 Markdown 指引，Bob 會在每次任務啟動時自動載入，一次設定、團隊共享、永久生效。本單元就用七龍珠角色圖鑑，把這些叮嚀變成專案規範！</p>
+    </div>
+
+    <!-- IBM Bob 的四大核心支柱 -->
+    <div style="background: #fbfbfb; border: 1px solid #e0e0e0; padding: 20px 24px; margin-bottom: 32px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h3 style="font-size: 17px; font-weight: 600; margin: 0; color: #161616;">IBM Bob 的四大核心支柱</h3>
+        <span style="font-size: 13px; color: #525252;">點擊可直接切換至各模組教材</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;">
+        <a href="02-bob-modes.html" style="display: block; border-top: 4px solid #0f62fe; border: 1px solid #e0e0e0; padding: 14px 16px; background: #fff; text-decoration: none; color: inherit; border-radius: 2px; transition: border-color 0.2s;">
+          <div style="font-size: 11px; font-weight: 700; color: #0043ce; text-transform: uppercase; margin-bottom: 4px;">Pillar 1</div>
+          <div style="font-size: 15.5px; font-weight: 600; color: #161616; margin-bottom: 4px;">Modes（模式） →</div>
+          <div style="font-size: 13.5px; color: #525252; line-height: 1.5;">Ask - 理解模式 / Plan - 規劃模式 / Agent - 執行模式 權限劃分與任務協作</div>
+        </a>
+
+        <a href="03-bob-rules.html" style="display: block; border-top: 4px solid #0f62fe; border: 1px solid #0f62fe; padding: 14px 16px; background: #edf5ff; text-decoration: none; color: inherit; border-radius: 2px;">
+          <div style="font-size: 11px; font-weight: 700; color: #0043ce; text-transform: uppercase; margin-bottom: 4px;">Pillar 2 · 本單元</div>
+          <div style="font-size: 15.5px; font-weight: 600; color: #0f62fe; margin-bottom: 4px;">Rules（規則）</div>
+          <div style="font-size: 13.5px; color: #525252; line-height: 1.5;">持久化行為約束、品質護欄與團隊標準</div>
+        </a>
+
+        <a href="04-bob-skills.html" style="display: block; border-top: 4px solid #8a3ffc; border: 1px solid #e0e0e0; padding: 14px 16px; background: #fff; text-decoration: none; color: inherit; border-radius: 2px; transition: border-color 0.2s;">
+          <div style="font-size: 11px; font-weight: 700; color: #6929c4; text-transform: uppercase; margin-bottom: 4px;">Pillar 3</div>
+          <div style="font-size: 15.5px; font-weight: 600; color: #161616; margin-bottom: 4px;">Skills（技能） →</div>
+          <div style="font-size: 13.5px; color: #525252; line-height: 1.5;">隨用隨載的領域工作流與 SOP 封裝</div>
+        </a>
+
+        <a href="05-bob-mcp.html" style="display: block; border-top: 4px solid #198038; border: 1px solid #e0e0e0; padding: 14px 16px; background: #fff; text-decoration: none; color: inherit; border-radius: 2px; transition: border-color 0.2s;">
+          <div style="font-size: 11px; font-weight: 700; color: #0e6027; text-transform: uppercase; margin-bottom: 4px;">Pillar 4</div>
+          <div style="font-size: 15.5px; font-weight: 600; color: #161616; margin-bottom: 4px;">MCP（協議） →</div>
+          <div style="font-size: 13.5px; color: #525252; line-height: 1.5;">連接外部工具、繪圖與即時資料源</div>
+        </a>
+      </div>
+    </div>
+
+    <nav class="toc" aria-label="目錄">
+      <div class="toc-title">本頁目錄</div>
+      <ol>
+        <li><a href="#section-why">為什麼需要 Rules？</a><span class="toc-sub">— 回顧模組 02 的四個痛點</span></li>
+        <li><a href="#section-scope">Rules 的存放層級與路徑</a><span class="toc-sub">— 專案級 vs 全域級 vs 模式級</span></li>
+        <li><a href="#section-templates">四套七龍珠專案 Rules 範本</a><span class="toc-sub">— 繁中譯名、API、前端、程式品質</span></li>
+        <li><a href="#section-practice">實戰演練：建立並驗證 Rules</a><span class="toc-sub">— 開新對話，看 Bob 是否自動遵守</span></li>
+        <li><a href="#section-dept">各科系延伸</a><span class="toc-sub">— 為你的專業建立專屬規則包</span></li>
+        <li><a href="#section-takehome">課外延伸挑戰</a><span class="toc-sub">— 擴充你的規則包</span></li>
+      </ol>
+    </nav>
+
+    <!-- 1. 為什麼需要 Rules -->
+    <h2 class="section-title" id="section-why">1. 為什麼需要 Rules？回顧模組 02 的四個痛點</h2>
+    <p class="section-desc">在傳統對話中，若不在每個 Prompt 中附上約束條件，AI 往往會按照預設習慣生成。回想你在模組 02 做角色圖鑑時，是不是遇過下面這些狀況？</p>
+
+    <div class="callout">
+      <strong>模組 02 的四個痛點：</strong>① 同一個角色名在不同對話翻得不一樣（Freezer 變成弗利沙或佛利札）② 簡介偶爾夾雜不道地的用語 ③ <code>ki</code> 戰力的顯示格式每次都不同 ④ 想改一個小地方，Bob 卻順手重寫了整個頁面。
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 32px;">
+      <div style="background: #fbfbfb; border: 1px solid #e0e0e0; padding: 20px;">
+        <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 8px; color: #da1e28;">每次手動重複 Prompt 的缺點</h3>
+        <ul style="font-size: 14.5px; color: #525252; padding-left: 18px; line-height: 1.6;">
+          <li>耗費時間打字，容易忘記關鍵約束</li>
+          <li>團隊成員之間習慣不一致，譯名與程式風格混亂</li>
+          <li>對話過長時，早期的要求容易被上下文壓縮遺忘</li>
+        </ul>
+      </div>
+
+      <div style="background: #edf4ff; border: 2px solid #0f62fe; padding: 20px;">
+        <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 8px; color: #0043ce;">採用 .bob/rules/ 系統的優勢</h3>
+        <ul style="font-size: 14.5px; color: #161616; padding-left: 18px; line-height: 1.6;">
+          <li><strong>自動注入：</strong>每次開啟 Task 自動載入 Context Window</li>
+          <li><strong>隨 Git 版本控管：</strong>同學 clone 專案即自動套用相同標準</li>
+          <li><strong>精簡常駐：</strong>規範應簡短扼要，避免佔用過多 Token 開銷</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 2. 存放層級與路徑 -->
+    <h2 class="section-title" id="section-scope">2. Rules 的存放層級與路徑</h2>
+    <p class="section-desc">IBM Bob 支援三種層級的規則配置，依據適用情境彈性組合：</p>
+
+    <table class="carbon-table">
+      <thead>
+        <tr>
+          <th style="width: 25%;">層級</th>
+          <th style="width: 35%;">檔案路徑</th>
+          <th style="width: 40%;">適用情境與說明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>專案級規則<br>（Project-Level）</strong></td>
+          <td><code>.bob/rules/&lt;rule-name&gt;.md</code></td>
+          <td><strong>最推薦！</strong>納入 Git 版本控管，適用團隊協作、課程專題、實驗室規範（例如 Python 虛擬環境、代碼規範）。</td>
+        </tr>
+        <tr>
+          <td><strong>模式專屬規則<br>（Mode-Specific）</strong></td>
+          <td><code>.bob/rules-{mode-slug}/</code><br>例如 <code>.bob/rules-agent/</code></td>
+          <td>僅在特定模式（如 <span class="pill pill-agent">Agent - 執行模式</span>）生效的專屬規則，適合嚴格限制執行權限與測試指令。</td>
+        </tr>
+        <tr>
+          <td><strong>個人全域規則<br>（Global-Level）</strong></td>
+          <td><code>~/.bob/rules/&lt;rule-name&gt;.md</code><br>（macOS/Linux）</td>
+          <td>適用於本機所有專案的個人偏好（如個人慣用語系、編輯器習慣），不進入 Git 版控。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 3. 四套七龍珠專案 Rules 範本 -->
+    <h2 class="section-title" id="section-templates">3. 四套七龍珠專案 Rules 範本</h2>
+    <p class="section-desc">以下四套規則對應模組 02 的四個痛點。它們都很短，因為 Rules 會常駐在每次對話中消耗 Token，只放「非做不可」的紅線。你可以直接複製使用，也可以依你的偏好調整。</p>
+
+    <div class="tip-box">
+      <div>
+        <p><strong>📌 關於譯名清單：</strong>下面範本 1 的角色與種族譯名是常見的台灣譯名範例，不是唯一答案。請依你的習慣修改。</p>
+      </div>
+    </div>
+
+    <!-- Rule 1 -->
+    <div style="margin-bottom: 28px;">
+      <div class="path-badge"><span class="pb-label">檔案</span><span>.bob/rules/dragonball-zh-tw.md</span></div>
+      <div class="prompt-block">
+        <div class="prompt-block-header">
+          <span class="prompt-block-label">範本 1：繁體中文顯示與譯名對照（解決痛點 ①②）</span>
+          <button class="copy-btn" data-target="r-zh">複製</button>
+        </div>
+        <pre id="r-zh"># 七龍珠專案：繁體中文與譯名規範
+
+1. 畫面上所有文字、註解與回覆一律使用台灣繁體中文（zh-TW）。
+2. 角色名稱、種族必須使用下表譯名，並在名稱旁以括號附上 API 的英文原名。
+3. 遇到下表沒有的名稱，先詢問我確認譯名，確認後補進本檔，不要自行決定。
+4. 簡介翻譯要通順自然，保留原意，不要逐字硬譯。
+
+| API 原名 | 譯名 |
+| --- | --- |
+| Goku | 悟空 |
+| Vegeta | 貝吉塔 |
+| Piccolo | 比克 |
+| Bulma | 布瑪 |
+| Freezer | 弗利沙 |
+| Zarbon | 札爾邦 |
+| Dodoria | 多多利亞 |
+| Ginyu | 基紐 |
+| Celula | 賽魯 |
+| Gohan | 悟飯 |
+| Krillin | 克林 |
+| Tenshinhan | 天津飯 |
+
+| 種族（race） | 譯名 |
+| --- | --- |
+| Saiyan | 賽亞人 |
+| Human | 地球人 |
+| Namekian | 那美克星人 |
+| Android | 人造人 |
+| Majin | 魔人 |</pre>
+      </div>
+    </div>
+
+    <!-- Rule 2 -->
+    <div style="margin-bottom: 28px;">
+      <div class="path-badge"><span class="pb-label">檔案</span><span>.bob/rules/dragonball-api.md</span></div>
+      <div class="prompt-block">
+        <div class="prompt-block-header">
+          <span class="prompt-block-label">範本 2：七龍珠 API 使用規範（解決痛點 ③）</span>
+          <button class="copy-btn" data-target="r-api">複製</button>
+        </div>
+        <pre id="r-api"># 七龍珠 API 使用規範
+
+1. API 根網址為 https://dragonball-api.com/api，規格文件讀 https://dragonball-api.com/api-docs-json。
+2. 不要把資料筆數寫死（例如 58）。總筆數與頁數一律從回傳的 meta 取得。
+3. characters 與 planets 有分頁，transformations 沒有分頁，兩者處理方式不同。
+4. ki 與 maxKi 是格式不一的字串（例如 60.000.000、90 Septillion），不可直接當數字運算。
+   顯示時保留原字串，要排序或計算前必須先解析成數值，並說明解析規則。
+5. 呼叫 API 一定要處理失敗情況，畫面要顯示明確的錯誤訊息。</pre>
+      </div>
+    </div>
+
+    <!-- Rule 3 -->
+    <div style="margin-bottom: 28px;">
+      <div class="path-badge"><span class="pb-label">檔案</span><span>.bob/rules/frontend-web.md</span></div>
+      <div class="prompt-block">
+        <div class="prompt-block-header">
+          <span class="prompt-block-label">範本 3：前端網頁規範（解決痛點 ③④）</span>
+          <button class="copy-btn" data-target="r-front">複製</button>
+        </div>
+        <pre id="r-front"># 前端網頁規範
+
+1. 使用純 HTML、CSS、JavaScript，不引入框架，也不使用需要建置的工具，讓同學雙擊檔案就能開啟。
+2. 資料與畫面分開：翻譯與對照表放在獨立檔案（例如 translations.js），不要混進頁面邏輯。
+3. 把 API 回傳的文字放進頁面時，使用 textContent，不要用 innerHTML，避免注入不可信內容。
+4. 圖片必須有 alt 文字；版面在手機寬度也要能閱讀。
+5. 每個畫面都要有載入中與載入失敗的狀態。</pre>
+      </div>
+    </div>
+
+    <!-- Rule 4 -->
+    <div style="margin-bottom: 28px;">
+      <div class="path-badge"><span class="pb-label">檔案</span><span>.bob/rules/code-quality.md</span></div>
+      <div class="prompt-block">
+        <div class="prompt-block-header">
+          <span class="prompt-block-label">範本 4：最小修改原則與品質護欄（解決痛點 ④）</span>
+          <button class="copy-btn" data-target="r-qual">複製</button>
+        </div>
+        <pre id="r-qual"># 最小修改與程式品質規範
+
+1. 只修改與當前任務直接相關的部分，絕不順手重構或重寫無關的程式。
+2. 修改現有檔案前，必須先閱讀原始檔案確認上下文。
+3. 新增功能或修復問題後，必須實際驗證（執行測試，或說明如何在瀏覽器確認），再回報完成。
+4. 修改完成時，列出你改了哪些檔案、哪些部分。</pre>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <div>
+        <p><strong>ℹ️ 本專案已經有的規則：</strong>你的工作區 <code>.bob/rules/</code> 目前已有 <code>python-uv.md</code>（要求 Python 一律用 <code>uv run</code>）等檔案。它與上面四套規則會同時生效，不需要重寫。</p>
+      </div>
+    </div>
+
+    <!-- 4. 實戰演練 -->
+    <h2 class="section-title" id="section-practice">4. 實戰演練：建立並驗證 Rules</h2>
+    <p class="section-desc">你不需要手動新建檔案！在 <strong>Agent - 執行模式</strong>告訴 Bob 你的規範需求，它會建立格式正確的 Markdown 檔案。接著最關鍵的是<strong>開一個新對話驗證</strong>，確認規則真的自動生效。</p>
+
+    <h3 style="font-size: 18px; font-weight: 600; margin: 8px 0 12px;">步驟 1：讓 Bob 建立規則檔（<span class="pill pill-agent">Agent - 執行模式</span>）</h3>
+    <div class="prompt-block">
+      <div class="prompt-block-header">
+        <span class="prompt-block-label agent">Prompt 1 — 建立專案規則（Agent - 執行模式）</span>
+        <button class="copy-btn" data-target="p-create-rules">複製 Prompt</button>
+      </div>
+      <pre id="p-create-rules">我想為專案建立一份行為規則（Rules）：
+1. 所有回覆與網頁文字一律使用台灣繁體中文。
+2. 角色與星球名稱需維持既定譯名（如 Freezer 翻為弗利沙），遇到未收錄名稱請主動與我確認。
+3. 程式碼修改遵循最小變更原則，不要順手重寫無關區塊。
+
+請幫我建立適當的專案規範檔案！</pre>
+    </div>
+
+    <div class="expected-label">預期 Bob 的回覆特徵</div>
+    <div class="expected">✓ 在 <code>.bob/rules/dragonball-zh-tw.md</code> 寫入結構清晰的規則文件
+✓ 回報檔案路徑與內容摘要
+✓ 說明遇到未列出的名稱時會先詢問你確認，而不是自行決定</div>
+
+    <p style="font-size: 15.5px; line-height: 1.6; color: #525252; margin: 8px 0 24px;">其餘三套規則（<code>dragonball-api.md</code>、<code>frontend-web.md</code>、<code>code-quality.md</code>）請用同樣方式建立。</p>
+
+    <h3 style="font-size: 18.5px; font-weight: 600; margin: 8px 0 12px;">步驟 2：開新對話，驗證規則自動生效</h3>
+    <p style="font-size: 15.5px; line-height: 1.6; color: #525252; margin-bottom: 12px;">請<strong>開啟一個全新的對話</strong>（Rules 在新對話開始時載入），切換到 <strong>Agent - 執行模式</strong>，貼上下面的 Prompt。注意：這個 Prompt <strong>完全沒有提到翻譯規範</strong>。</p>
+
+    <div class="prompt-block">
+      <div class="prompt-block-header">
+        <span class="prompt-block-label agent">Prompt 2 — 驗證規則是否生效（新對話，Agent - 執行模式）</span>
+        <button class="copy-btn" data-target="p-verify-rules">複製 Prompt</button>
+      </div>
+      <pre id="p-verify-rules">請幫我擴充角色圖鑑網頁，將顯示的角色數量從 12 位增加到 15 位，並自動補充新角色的繁體中文翻譯，維持現有版面風格。</pre>
+    </div>
+
+    <div class="expected-label">預期 Bob 的回覆特徵</div>
+    <div class="expected">✓ 沒有被提醒也使用繁體中文，且角色的英文原名以括號附在旁邊
+✓ 遇到不在譯名表中的新角色時，主動詢問你確認譯名（或明確標示為待確認），而不是自行決定
+✓ 只修改翻譯檔與顯示筆數相關的部分，不重寫整個頁面
+✓ 最後列出修改了哪些檔案與部分</div>
+
+    <div class="tip-box" style="margin-top: 24px;">
+      <div>
+        <p><strong>🛠️ 如果規則沒有生效怎麼辦？</strong></p>
+        <p>① 確認是<strong>新開的對話</strong>，舊對話不會重新載入規則。② 確認檔案放在 <code>.bob/rules/</code> 且副檔名是 <code>.md</code>。③ 直接問 Bob：「你目前載入了哪些專案規則？」讓它自己列出來。</p>
+      </div>
+    </div>
+
+    <div class="tip-box" style="margin-top: 24px;">
+      <div>
+        <p><strong>💡 規則撰寫最佳實踐（Best Practice）</strong></p>
+        <p><strong>保持簡潔（Keep It Lean）！</strong>Rules 會常駐在 Context Window 中消耗 Token。規則檔應該聚焦於「非做不可的紅線」與「關鍵格式標準」，避免塞入大量教科書說明或冗長解釋。</p>
+      </div>
+    </div>
+
+    <!-- 5. 各科系延伸 -->
+    <h2 class="section-title" id="section-dept">5. 各科系延伸：為你的專業建立專屬規則包</h2>
+    <p class="section-desc">每個專業都有自己「不能出錯」的規範。展開你所屬科系的卡片，在<strong>新對話的 Agent - 執行模式</strong>貼上 Prompt，讓 Bob 為你建立一份專屬規則檔。</p>
+
+    <div class="dept-grid">
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag green">綠能科技</span>
+          <strong class="dept-name">綠能與資訊科技</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> energy-units.md：能量與單位規範</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>能量數值最怕單位不明或換算出錯，把規範寫成 Rules，之後每個圖表都會遵守。</p>
+          <p><strong>延伸方向：</strong>規定數值如何顯示、單位如何標示、換算要附上假設。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-03-green">複製 Prompt</button>
+            </div>
+            <pre id="p-03-green">我想為專案建立一份「能量與數值規範」的 Rules：要求凡是呈現能量數值時必須標明單位與換算假設、大數值一律使用科學記號、跨數量級圖表必須使用對數座標。請幫我建立適當的規範檔。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag mis">資管</span>
+          <strong class="dept-name">資訊管理</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> data-quality.md：資料稽核報告格式</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>資料稽核的重點是報告格式一致、可重複比較，這正適合用 Rules 固定下來。</p>
+          <p><strong>延伸方向：</strong>規定每份稽核報告必須有哪些欄位與嚴重度分級。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-03-mis">複製 Prompt</button>
+            </div>
+            <pre id="p-03-mis">我想為專案建立一份「資料品質報告格式」的 Rules：要求往後所有稽核輸出必須包含來源樣本數、嚴重度表格與優先改善建議。請幫我建立適當的規範檔。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag cs">資工</span>
+          <strong class="dept-name">資訊工程</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> api-client.md：API 客戶端工程規範</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>團隊協作最重視一致的程式標準，Rules 隨 Git 版控，隊友 clone 後就自動套用。</p>
+          <p><strong>延伸方向：</strong>規定型別、錯誤處理、逾時與測試的最低標準。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-03-cs">複製 Prompt</button>
+            </div>
+            <pre id="p-03-cs">我想為專案建立一份「API 開發與測試規範」的 Rules：要求函式需有型別提示、錯誤處理需區分網路與資料問題、每個函式附帶單元測試，且一律使用 uv 執行環境。請幫我建立這份規則。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag zh">華語</span>
+          <strong class="dept-name">華語文</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> zh-tw-terminology.md：台灣用語規範</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>語言品質把關是你的專長，規則檔就是把你的語感寫成 Bob 看得懂的標準。</p>
+          <p><strong>延伸方向：</strong>擴充譯名表之外，加入用語偏好與翻譯說明的格式。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-03-zh">複製 Prompt</button>
+            </div>
+            <pre id="p-03-zh">我想為專案建立一份「台灣用語與翻譯規範」的 Rules：要求使用台灣繁體慣用語、全形標點、中英文加空格，並針對專有名詞標註原文與翻譯說明。請幫我建立適當的規則檔。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag chem">應用化學</span>
+          <strong class="dept-name">應用科學系化學組</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> scientific-notation.md：科學記號規範</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>有效位數與單位標示是化學報告的基本功，寫成規則就不會每次被 AI 忽略。</p>
+          <p><strong>延伸方向：</strong>規定數值格式、有效位數與表格呈現。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-03-chem">複製 Prompt</button>
+            </div>
+            <pre id="p-03-chem">我想為專案建立一份「科學數據呈現規範」的 Rules：要求大數值固定使用科學記號與固定有效位數、表格標明單位與對齊格式。請幫我建立適當的規則檔。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag phys">應用物理</span>
+          <strong class="dept-name">應用科學系物理組</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> physics-estimation.md：估算與不確定度規範</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>物理推論必須交代假設與不確定度，把它寫成規則，Bob 就不會給你「看起來很準」的數字。</p>
+          <p><strong>延伸方向：</strong>規定估算過程、圖表座標與結論用語。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-03-phys">複製 Prompt</button>
+            </div>
+            <pre id="p-03-phys">我想為專案建立一份「物理估算與圖表規範」的 Rules：要求任何估算需列出公式與假設、結論註明可信範圍與不確定性、跨數量級圖表使用對數軸。請幫我建立適當的規則檔。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag biz">產業經營</span>
+          <strong class="dept-name">產業經營</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> business-docs.md：企劃文件規範</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>企劃文件有固定的讀者期待（結論先行、指標明確），規則檔能讓每份文件都符合。</p>
+          <p><strong>延伸方向：</strong>規定企劃書結構、指標寫法與風險揭露。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-03-biz">複製 Prompt</button>
+            </div>
+            <pre id="p-03-biz">我想為專案建立一份「商業企劃書規範」的 Rules：要求結論先行、指標必須量化具體、數據需標註來源並提醒版權歸屬。請幫我建立這份規則。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag mkt">數位行銷</span>
+          <strong class="dept-name">產業管理與數位行銷</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> brand-voice.md：品牌語氣與文案規範</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>品牌語氣一致是行銷的基本要求，Rules 能讓每一則文案都維持同一個聲音。</p>
+          <p><strong>延伸方向：</strong>規定語氣、長度、hashtag 與宣稱的底線。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-03-mkt">複製 Prompt</button>
+            </div>
+            <pre id="p-03-mkt">我想為專案建立一份「品牌語氣與文案規範」的 Rules：設定熱血親切的社群語氣、限制標題與內文字數、禁止不實誇大，並固定標記圖片來源與成效指標。請幫我建立這份規則。</pre>
+          </div>
+        </div>
+      </details>
+
+    </div>
+
+    <!-- 6. 課外發想 -->
+    <h2 class="section-title" id="section-takehome">6. 課外延伸挑戰（Take-Home Challenges）</h2>
+    <p class="section-desc">為你的期末專案或實驗室制定一份專屬規則包：</p>
+
+    <div style="background: #f4f4f4; border-left: 4px solid #da1e28; padding: 20px 24px; margin-bottom: 32px;">
+      <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 12px; color: #161616;">📝 專題規範發想題目：</h3>
+      <ol style="font-size: 15.5px; color: #525252; padding-left: 20px; line-height: 1.7;">
+        <li><strong>完整譯名表：</strong>把 58 位角色全部列入 <code>dragonball-zh-tw.md</code>，全班討論並統一一份譯名（可以讓 Bob 先產出草稿，再由你審核）。</li>
+        <li><strong>團隊協作類：</strong>制定一份 <code>git-commit-rules.md</code>，要求每次 commit message 必須採用 Conventional Commits 格式（如 <code>feat:</code>、<code>fix:</code>、<code>docs:</code>）。</li>
+        <li><strong>模式專屬規則：</strong>試著建立 <code>.bob/rules-agent/</code> 資料夾，放一份只在 <strong>Agent - 執行模式</strong>生效的規則，例如「每次改完網頁都要說明如何在瀏覽器驗證」。</li>
+      </ol>
+    </div>
+
+    <div class="cta-banner">
+      <h3>下一步：探索領域專屬技能（Skills）</h3>
+      <p>Rules 規範了「行為標準」，而 Skills 賦予 Bob「領域專業能力」。下一模組我們將用 /create-skill 做出一個會呼叫七龍珠 API 回答問題的 Skill！</p>
+      <p style="margin-top:14px">
+        <a href="04-bob-skills.html" class="cta-link">前進模組 04：領域技能生態（Skills）→</a>
+      </p>
+    </div>
+
+  </main>
+
+  <footer>
+    <span>Made with IBM Bob</span>
+  </footer>
+
+  <script src="workshop.js"></script>
+</body>
+</html>

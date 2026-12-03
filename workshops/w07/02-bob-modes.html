@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02 核心模式：Ask - 理解模式 / Plan - 規劃模式 / Agent - 執行模式 三大模式，從看懂七龍珠 API 到做出角色網頁 — AI Agents 工作流工作坊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="workshop.css">
+</head>
+<body>
+
+  <div class="utility-bar">IBM Bob · AI Agents 工作流工作坊 · 模組 02 核心模式</div>
+
+  <nav class="top-nav">
+    <a class="logo" href="index.html">IBM <span>Bob</span></a>
+    <a class="back-link" href="index.html">← 回索引</a>
+  </nav>
+
+  <main class="page-content">
+
+    <div class="hero">
+      <p class="hero-eyebrow">工作坊教材 · 模組 02 · 上午核心機制</p>
+      <span class="scenario-tag">主線專案：七龍珠角色圖鑑（繁體中文版）</span>
+      <h1>IBM Bob 核心模式：<br>Ask - 理解模式 / Plan - 規劃模式 / Agent - 執行模式 三大模式，從看懂 API 到做出角色網頁</h1>
+      <p>三大模式「<strong>Ask - 理解模式</strong>」、「<strong>Plan - 規劃模式</strong>」、「<strong>Agent - 執行模式</strong>」分別對應軟體開發的「<strong>需求理解 ➔ 規格規劃 ➔ 動手實作</strong>」三個階段。本單元用七龍珠 API 當資料來源：先用 <strong>Ask - 理解模式</strong><strong>看懂 API 的架構</strong>，再用 <strong>Plan - 規劃模式</strong><strong>規劃一個以繁體中文顯示角色的網頁</strong>，最後讓 <strong>Agent - 執行模式</strong><strong>把網頁做出來</strong>！</p>
+    </div>
+
+    <!-- IBM Bob 的四大核心支柱 -->
+    <div style="background: #fbfbfb; border: 1px solid #e0e0e0; padding: 20px 24px; margin-bottom: 32px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h3 style="font-size: 17px; font-weight: 600; margin: 0; color: #161616;">IBM Bob 的四大核心支柱</h3>
+        <span style="font-size: 13px; color: #525252;">點擊可直接切換至各模組教材</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;">
+        <a href="02-bob-modes.html" style="display: block; border-top: 4px solid #0f62fe; border: 1px solid #0f62fe; padding: 14px 16px; background: #edf5ff; text-decoration: none; color: inherit; border-radius: 2px;">
+          <div style="font-size: 11px; font-weight: 700; color: #0043ce; text-transform: uppercase; margin-bottom: 4px;">Pillar 1 · 本單元</div>
+          <div style="font-size: 15.5px; font-weight: 600; color: #0f62fe; margin-bottom: 4px;">Modes（模式）</div>
+          <div style="font-size: 13.5px; color: #525252; line-height: 1.5;">Ask - 理解模式 / Plan - 規劃模式 / Agent - 執行模式 權限劃分與任務協作</div>
+        </a>
+
+        <a href="03-bob-rules.html" style="display: block; border-top: 4px solid #da1e28; border: 1px solid #e0e0e0; padding: 14px 16px; background: #fff; text-decoration: none; color: inherit; border-radius: 2px; transition: border-color 0.2s;">
+          <div style="font-size: 11px; font-weight: 700; color: #da1e28; text-transform: uppercase; margin-bottom: 4px;">Pillar 2</div>
+          <div style="font-size: 15.5px; font-weight: 600; color: #161616; margin-bottom: 4px;">Rules（規則） →</div>
+          <div style="font-size: 13.5px; color: #525252; line-height: 1.5;">持久化行為約束、品質護欄與團隊標準</div>
+        </a>
+
+        <a href="04-bob-skills.html" style="display: block; border-top: 4px solid #8a3ffc; border: 1px solid #e0e0e0; padding: 14px 16px; background: #fff; text-decoration: none; color: inherit; border-radius: 2px; transition: border-color 0.2s;">
+          <div style="font-size: 11px; font-weight: 700; color: #6929c4; text-transform: uppercase; margin-bottom: 4px;">Pillar 3</div>
+          <div style="font-size: 15.5px; font-weight: 600; color: #161616; margin-bottom: 4px;">Skills（技能） →</div>
+          <div style="font-size: 13.5px; color: #525252; line-height: 1.5;">隨用隨載的領域工作流與 SOP 封裝</div>
+        </a>
+
+        <a href="05-bob-mcp.html" style="display: block; border-top: 4px solid #198038; border: 1px solid #e0e0e0; padding: 14px 16px; background: #fff; text-decoration: none; color: inherit; border-radius: 2px; transition: border-color 0.2s;">
+          <div style="font-size: 11px; font-weight: 700; color: #0e6027; text-transform: uppercase; margin-bottom: 4px;">Pillar 4</div>
+          <div style="font-size: 15.5px; font-weight: 600; color: #161616; margin-bottom: 4px;">MCP（協議） →</div>
+          <div style="font-size: 13.5px; color: #525252; line-height: 1.5;">連接外部工具、繪圖與即時資料源</div>
+        </a>
+      </div>
+    </div>
+
+    <nav class="toc" aria-label="目錄">
+      <div class="toc-title">本頁目錄</div>
+      <ol>
+        <li><a href="#section-scenario">情境資料集</a><span class="toc-sub">— 七龍珠 API 速覽</span></li>
+        <li><a href="#section-modes">三大模式權限與核心精神</a><span class="toc-sub">— Ask - 理解模式 vs Plan - 規劃模式 vs Agent - 執行模式</span></li>
+        <li><a href="#section-workflow">三階段連續演練工作流</a><span class="toc-sub">— 步驟 1 到 3</span></li>
+        <li><a href="#section-comparison">模式對照表與常見誤區</a><span class="toc-sub">— 防呆守則與 Troubleshooting</span></li>
+        <li><a href="#section-dept">各科系延伸</a><span class="toc-sub">— 用你的專業再練一次模式切換</span></li>
+        <li><a href="#section-takehome">課外延伸挑戰</a><span class="toc-sub">— 讓角色圖鑑更好用</span></li>
+      </ol>
+    </nav>
+
+    <!-- 1. 情境資料集 -->
+    <h2 class="section-title" id="section-scenario">1. 情境：一份你還不熟悉的公開 API</h2>
+    <p class="section-desc">開發軟體時，最常遇到的起點是：手上有一份別人提供的資料來源，但還不知道它長什麼樣子。七龍珠 API 是免費、免註冊的公開 API，它提供三種資源，下方先給你一個速覽，真正的「看懂」留給 Step 1 的 Ask - 理解模式去完成。</p>
+
+    <div class="article-panel">
+      <div class="article-panel-header">
+        <span class="source-name">七龍珠 API — 資料來源速覽</span>
+        <span class="article-meta">Base URL：https://dragonball-api.com/api ｜ 免金鑰 ｜ 僅提供 GET</span>
+      </div>
+      <div class="article-body">
+        <div class="article-row">
+          <span class="label">三種資源</span>
+          <span class="value">① <code>/characters</code> 角色（可用 <code>name</code>、<code>gender</code>、<code>race</code>、<code>affiliation</code> 篩選）<br>② <code>/planets</code> 星球（可用 <code>name</code>、<code>isDestroyed</code> 篩選）<br>③ <code>/transformations</code> 變身形態（沒有查詢參數，一次回傳全部）</span>
+        </div>
+        <div class="article-row">
+          <span class="label">分頁機制</span>
+          <span class="value">角色與星球預設每頁 10 筆，用 <code>page</code> 與 <code>limit</code> 控制。回傳的 <code>meta</code> 會告訴你總筆數與總頁數。</span>
+        </div>
+        <div class="article-row">
+          <span class="label">已知挑戰</span>
+          <span class="value">① <code>description</code> 是<strong>西班牙文</strong>，要顯示繁中就必須翻譯 ② <code>ki</code> 戰力是字串，寫法混用（<code>60.000.000</code>、<code>90 Septillion</code>）③ 單一角色（<code>/characters/{id}</code>）才會附帶 <code>originPlanet</code> 與 <code>transformations</code></span>
+        </div>
+        <div class="article-row">
+          <span class="label">學習目標</span>
+          <span class="value">依序切換 Ask - 理解模式 ➔ Plan - 規劃模式 ➔ Agent - 執行模式，完成 API 架構理解、網頁規格規劃，並產出可在瀏覽器開啟的繁中角色圖鑑</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>先試試看（選做）：</strong>在瀏覽器網址列貼上下面這行，你會直接看到 API 回傳的 JSON，這就是 Bob 等一下要處理的資料。
+    </div>
+    <pre class="code-block">https://dragonball-api.com/api/characters?limit=3</pre>
+
+    <!-- 2. 三大模式核心 -->
+    <h2 class="section-title" id="section-modes">2. 三大模式權限與核心精神</h2>
+    <p class="section-desc">三大模式不是功能選單，而是<strong>權限邊界（Permission Boundary）</strong>。嚴格區分模式能有效防止 AI 在不理解全局時盲目改動程式碼。</p>
+
+    <div class="mode-grid">
+      <div class="mode-card ask">
+        <span class="mode-badge">Ask - 理解模式</span>
+        <h3>理解與診斷</h3>
+        <p class="desc">檔案閱讀、API 與程式碼結構探勘、文件梳理、概念諮詢。<strong>唯讀安全模式，絕對不會修改任何檔案</strong>。</p>
+        <div class="tag-row">
+          <span class="tag">API 結構探勘</span>
+          <span class="tag">資料品質診斷</span>
+          <span class="tag">文件閱讀</span>
+          <span class="tag">概念諮詢</span>
+        </div>
+        <p class="permission"><strong>權限：</strong>唯讀。不寫入本地檔案，不執行命令。</p>
+      </div>
+
+      <div class="mode-card plan">
+        <span class="mode-badge">Plan - 規劃模式</span>
+        <h3>規格與任務規劃</h3>
+        <p class="desc">任務拆解、技術規格書（Tech Spec）擬定、資料流程設計、驗收標準。聚焦於「<strong>做什麼、怎麼做、如何驗收</strong>」。</p>
+        <div class="tag-row">
+          <span class="tag">任務拆解</span>
+          <span class="tag">Tech Spec</span>
+          <span class="tag">資料流程規劃</span>
+          <span class="tag">驗收標準</span>
+        </div>
+        <p class="permission"><strong>權限：</strong>可讀取檔案與產出計畫 Markdown，不修改正式程式碼。</p>
+      </div>
+
+      <div class="mode-card agent">
+        <span class="mode-badge">Agent - 執行模式</span>
+        <h3>自主實作與執行</h3>
+        <p class="desc">全功能自主模式。依據計畫撰寫程式、建立檔案、執行命令列腳本、測試除錯並產出終端成果。</p>
+        <div class="tag-row">
+          <span class="tag">代碼編寫</span>
+          <span class="tag">指令執行</span>
+          <span class="tag">測試除錯</span>
+          <span class="tag">HTML 成果生成</span>
+        </div>
+        <p class="permission"><strong>權限：</strong>讀取、寫入、終端執行、MCP 調用完整授權。</p>
+      </div>
+    </div>
+
+    <!-- 3. 工作流演練 -->
+    <h2 class="section-title" id="section-workflow">3. 三階段連續演練工作流</h2>
+    <p class="section-desc">請依序切換模式並貼入以下 Prompt，觀察 Bob 在不同模式下的行為特徵：</p>
+
+    <div class="workflow-steps">
+      <div class="workflow-step ask">
+        <div class="step-num">Step 1</div>
+        <div class="step-mode">Ask - 理解模式</div>
+        <div class="step-desc">讀 API 規格，看懂資源、分頁與資料的坑</div>
+      </div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step plan">
+        <div class="step-num">Step 2</div>
+        <div class="step-mode">Plan - 規劃模式</div>
+        <div class="step-desc">規劃繁中角色圖鑑網頁的規格與翻譯策略</div>
+      </div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step agent">
+        <div class="step-num">Step 3</div>
+        <div class="step-mode">Agent - 執行模式</div>
+        <div class="step-desc">生成網頁與繁中翻譯檔，在瀏覽器開啟驗證</div>
+      </div>
+    </div>
+
+    <!-- Step 1 Prompt -->
+    <div class="demo-section ask" style="padding-left: 20px; margin-bottom: 40px;">
+      <h3 style="font-size: 18.5px; margin-bottom: 8px;"><span class="mode-badge ask">Step 1</span> Ask - 理解模式：看懂七龍珠 API 的架構</h3>
+      <p style="font-size: 15.5px; line-height: 1.6; color: #525252; margin-bottom: 12px;">先切換至 <strong>Ask - 理解模式</strong>，讓 Bob 閱讀 API 規格並解釋給你聽。</p>
+
+      <div class="prompt-block">
+        <div class="prompt-block-header">
+          <span class="prompt-block-label ask">Prompt 1 — 理解 API 架構（Ask - 理解模式）</span>
+          <button class="copy-btn" data-target="p-step1">複製 Prompt</button>
+        </div>
+        <pre id="p-step1">我想使用七龍珠公開 API（https://dragonball-api.com/api-docs）做一個角色圖鑑網頁。
+我對這份資料還不熟悉，請幫我分析：
+1. 這支 API 提供哪些主要資源？彼此之間有什麼關聯？
+2. 資料中有哪些欄位適合用來做角色卡片？有哪些潛在問題需要注意（例如語言或格式）？
+3. 如果要做角色圖鑑，你會建議我如何運用這些端點？</pre>
+      </div>
+
+      <div class="expected-label">預期 Bob 的回覆特徵</div>
+      <div class="expected">✓ 列出 <code>/characters</code>、<code>/planets</code>、<code>/transformations</code> 三種資源與各自的篩選參數
+✓ 說明分頁用 <code>page</code> 與 <code>limit</code>，<code>meta.totalItems</code> 為總筆數
+✓ 指出只有 <code>/characters/{id}</code> 才附帶 <code>originPlanet</code> 與 <code>transformations</code>
+✓ 點出 <code>description</code> 為西班牙文、<code>ki</code> 是格式不一的字串
+✓ 建議角色圖鑑使用 <code>/characters</code> 列表即可，僅文字回覆、完全不修改檔案</div>
+    </div>
+
+    <!-- Step 2 Prompt -->
+    <div class="demo-section plan" style="padding-left: 20px; margin-bottom: 40px;">
+      <h3 style="font-size: 18.5px; margin-bottom: 8px;"><span class="mode-badge plan">Step 2</span> Plan - 規劃模式：規劃繁體中文角色圖鑑網頁</h3>
+      <p style="font-size: 15.5px; line-height: 1.6; color: #525252; margin-bottom: 12px;">切換至 <strong>Plan - 規劃模式</strong>，規劃網頁規格。重點是<strong>先決定「繁中內容從哪裡來」</strong>，不要急著寫程式。</p>
+
+      <div class="prompt-block">
+        <div class="prompt-block-header">
+          <span class="prompt-block-label plan">Prompt 2 — 規劃網頁 Tech Spec（Plan - 規劃模式）</span>
+          <button class="copy-btn" data-target="p-step2">複製 Prompt</button>
+        </div>
+        <pre id="p-step2">我想做一個繁體中文版的「七龍珠角色圖鑑」單頁網頁，一次展示前 12 位角色，包含圖片、名稱、戰力、種族與繁中簡介。
+請以純 HTML / CSS / JavaScript 為主（瀏覽器直接開啟即可），幫我規劃一份技術規格書（Tech Spec），包含：
+- 建議的頁面結構與功能區塊
+- 資料處理與繁中翻譯的處理策略
+- 驗收標準與測試流程
+
+請先只輸出規劃與建議，先不要建立或修改程式碼。</pre>
+      </div>
+
+      <div class="expected-label">預期 Bob 的回覆特徵</div>
+      <div class="expected">✓ 輸出結構化的 Tech Spec Markdown，包含檔案結構（如 <code>dragonball/index.html</code>、<code>dragonball/translations.js</code>）
+✓ 比較兩種翻譯策略，通常會建議 B：事先翻譯，內容穩定、不依賴額外翻譯服務、離線也能顯示
+✓ 列出驗收標準（12 張卡片都有繁中文字、<code>ki</code> 有顯示、API 失敗時有錯誤訊息）
+✓ 不直接寫入程式碼，等你確認後才進入下一步</div>
+    </div>
+
+    <!-- Step 3 Prompt -->
+    <div class="demo-section agent" style="padding-left: 20px; margin-bottom: 40px;">
+      <h3 style="font-size: 18.5px; margin-bottom: 8px;"><span class="mode-badge agent">Step 3</span> Agent - 執行模式：自主生成網頁並驗證</h3>
+      <p style="font-size: 15.5px; line-height: 1.6; color: #525252; margin-bottom: 12px;">切換至 <strong>Agent - 執行模式</strong>，授權 Bob 依照 Step 2 的規格建立檔案並產出成果。</p>
+
+      <div class="prompt-block">
+        <div class="prompt-block-header">
+          <span class="prompt-block-label agent">Prompt 3 — 自主實作與驗證（Agent - 執行模式）</span>
+          <button class="copy-btn" data-target="p-step3">複製 Prompt</button>
+        </div>
+        <pre id="p-step3">請依照剛剛規劃的 Tech Spec，幫我建立繁體中文版的七龍珠角色圖鑑網頁：
+1. 抓取角色資料並自動翻譯成道地的台灣繁體中文。
+2. 製作卡片式展示頁面（含載入中與錯誤處理狀態）。
+3. 完成後驗證網頁運作正常，並告訴我如何用瀏覽器打開查看成果。</pre>
+      </div>
+
+      <div class="expected-label">預期 Bob 的回覆特徵</div>
+      <div class="expected">✓ 自動建立 <code>dragonball/index.html</code> 與 <code>dragonball/translations.js</code>
+✓ 12 位角色名稱與簡介已翻成繁體中文，種族與陣營有繁中對照
+✓ 提供開啟方式（例如在檔案管理員雙擊 <code>index.html</code>，或在終端機執行 <code>open dragonball/index.html</code>）
+✓ 在瀏覽器看到 12 張角色卡片，每張都有圖片、繁中文字與戰力數值</div>
+
+      <div class="tip-box" style="margin-top: 16px;">
+        <div>
+          <p><strong>🔍 觀察重點：</strong>仔細比對 Bob 翻的角色名稱。「Freezer」會翻成「弗利沙」、「佛利札」還是別的譯名？同一個名字在不同次對話可能翻得不一樣。這個「每次都要叮嚀、結果仍不穩定」的痛點，會在下一個模組用 <strong>Rules</strong> 一次解決。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 模式對照表 -->
+    <h2 class="section-title" id="section-comparison">4. 模式對照表與常見誤區</h2>
+    <p class="section-desc">隨時保持對當前模式的警覺，能讓你的 AI 協作效率提升數倍：</p>
+
+    <table class="carbon-table">
+      <thead>
+        <tr>
+          <th style="width: 15%;">模式</th>
+          <th style="width: 25%;">適用時機</th>
+          <th style="width: 25%;">檔案權限</th>
+          <th style="width: 35%;">常見誤區與防呆守則</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="pill pill-ask">Ask - 理解模式</span></td>
+          <td>看懂 API 文件、理解現有程式、錯誤診斷、概念諮詢</td>
+          <td><strong>唯讀</strong>（不寫入任何檔案）</td>
+          <td><strong>誤區：</strong>在 Ask - 理解模式要求「幫我做出網頁」會被拒絕。請先完成理解再切換模式。</td>
+        </tr>
+        <tr>
+          <td><span class="pill pill-plan">Plan - 規劃模式</span></td>
+          <td>擬定 Tech Spec、拆解多步驟、比較技術方案</td>
+          <td><strong>規劃</strong>（僅輸出計畫文件）</td>
+          <td><strong>誤區：</strong>在 Plan - 規劃模式急著叫 AI 寫網頁。正確做法是先審核計畫（例如翻譯策略選 A 或 B），確認無誤再進 Agent - 執行模式。</td>
+        </tr>
+        <tr>
+          <td><span class="pill pill-agent">Agent - 執行模式</span></td>
+          <td>全自動程式生成、跑測試、除錯、網頁生成</td>
+          <td><strong>完整權限</strong>（讀寫、終端、MCP）</td>
+          <td><strong>誤區：</strong>沒搞清楚 API 就直接叫 Agent「做一個七龍珠網站」，常會卡在西班牙文與 <code>ki</code> 格式問題。應堅守「先 Ask - 理解模式 再 Plan - 規劃模式 最後 Agent - 執行模式」！</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="tip-box" style="margin-top: 24px;">
+      <div>
+        <p><strong>💡 黃金協作心法：先 Ask - 理解模式 再 Plan - 規劃模式，最後 Agent - 執行模式</strong></p>
+        <p>複雜的任務千萬不要直接在 Agent - 執行模式下一句空泛指令。先用 Ask - 理解模式弄清楚資料與限制，在 Plan - 規劃模式確認架構與取捨，最後交給 Agent - 執行模式一鼓作氣執行，成功率會高非常多。</p>
+      </div>
+    </div>
+
+    <!-- 5. 各科系延伸 -->
+    <h2 class="section-title" id="section-dept">5. 各科系延伸：用你的專業再練一次模式切換</h2>
+    <p class="section-desc">展開你所屬科系的卡片，每張卡片標明要切換到哪一個模式。請<strong>先切換模式再貼上 Prompt</strong>，並留意 Bob 在該模式下的行為是否符合上方的權限說明。</p>
+
+    <div class="dept-grid">
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag green">綠能科技</span>
+          <strong class="dept-name">綠能與資訊科技</strong>
+          <span class="dept-hook"><span class="pill pill-plan">Plan - 規劃模式</span> 規劃 ki 能量儀表板</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>把 <code>ki</code> 視為能量，儀表板的第一步是把混亂的字串穩定轉成可計算的數值。</p>
+          <p><strong>延伸方向：</strong>在 Plan - 規劃模式先把解析規則與邊界案例想清楚，再決定儀表板長什麼樣子。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label plan">Plan - 規劃模式 Prompt</span>
+              <button class="copy-btn" data-target="p-02-green">複製 Prompt</button>
+            </div>
+            <pre id="p-02-green">我想把七龍珠 API 中的戰力（ki）當作「能量數值」來規劃一個視覺化儀表板。
+請幫我擬定計畫：包含數值解析規則、單位換算方案，以及推薦的圖表呈現與驗收標準。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag mis">資管</span>
+          <strong class="dept-name">資訊管理</strong>
+          <span class="dept-hook"><span class="pill pill-ask">Ask - 理解模式</span> 資料品質稽核</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>在系統上線前先稽核資料品質，是資訊管理很重要的一步。</p>
+          <p><strong>延伸方向：</strong>用 Ask - 理解模式做唯讀稽核，列出問題與處理規則，而不是直接動手改資料。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label ask">Ask - 理解模式 Prompt</span>
+              <button class="copy-btn" data-target="p-02-mis">複製 Prompt</button>
+            </div>
+            <pre id="p-02-mis">請取得七龍珠 API 的角色資料進行資料品質稽核：
+請幫我盤點欄位缺失、異常格式或不一致之處，整理出問題清單與建議的清理規則。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag cs">資工</span>
+          <strong class="dept-name">資訊工程</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> API 客戶端與測試</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>把「呼叫 API」包成可重用、可測試的模組，是後端與前端都用得到的基本功。</p>
+          <p><strong>延伸方向：</strong>讓 Agent - 執行模式寫出客戶端與測試，並實際執行驗證。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-02-cs">複製 Prompt</button>
+            </div>
+            <pre id="p-02-cs">我想為七龍珠 API 建立一個具備自動分頁與條件搜尋功能的 Python 客戶端模組，並附帶自動化單元測試。
+請幫我設計並實作，完成後自動執行測試回報結果。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag zh">華語</span>
+          <strong class="dept-name">華語文</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> 詞彙學習卡</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>你可以檢視並修正 Bob 的翻譯，再把角色簡介轉成華語學習者的閱讀教材。</p>
+          <p><strong>延伸方向：</strong>讓 Agent - 執行模式做出詞彙卡網頁，並特別留意專有名詞的翻譯說明。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-02-zh">複製 Prompt</button>
+            </div>
+            <pre id="p-02-zh">我想利用七龍珠角色的簡介資料，製作一個適合華語學習者的單頁詞彙卡網頁（純 HTML/CSS）。
+請包含角色圖片、台灣繁體中文簡介，以及重點詞彙、拼音與例句。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag chem">應用化學</span>
+          <strong class="dept-name">應用科學系化學組</strong>
+          <span class="dept-hook"><span class="pill pill-plan">Plan - 規劃模式</span> 週期表式角色頁</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>你熟悉用週期表整理大量項目，這個設計思維可以直接搬來整理角色。</p>
+          <p><strong>延伸方向：</strong>在 Plan - 規劃模式先設計版面與縮寫規則，再決定要不要交給 Agent - 執行模式實作。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label plan">Plan - 規劃模式 Prompt</span>
+              <button class="copy-btn" data-target="p-02-chem">複製 Prompt</button>
+            </div>
+            <pre id="p-02-chem">我想規劃一個類似「化學週期表」排版的角色視覺化 HTML 頁面。
+請幫我規劃二維分類維度、卡片格子資訊設計與數值呈現標準，先輸出規劃計畫即可。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag phys">應用物理</span>
+          <strong class="dept-name">應用科學系物理組</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> ki 對數座標圖</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>變身形態的 <code>ki</code> 跨越多個數量級，必須用對數座標才看得出差異。</p>
+          <p><strong>延伸方向：</strong>讓 Agent - 執行模式做資料解析與圖表，並要求它說明數量詞的定義，你負責檢驗結果合不合理。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-02-phys">複製 Prompt</button>
+            </div>
+            <pre id="p-02-phys">我想將七龍珠變身形態的戰力數據做成對數座標的長條圖網頁。
+請幫我抓取資料、解析數值跨越的數量級，並製作出清晰的視覺化圖表頁面。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag biz">產業經營</span>
+          <strong class="dept-name">產業經營</strong>
+          <span class="dept-hook"><span class="pill pill-plan">Plan - 規劃模式</span> MVP 範圍與功能優先順序</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>決定「第一版該做什麼、不做什麼」是產品與經營決策，正是 Plan - 規劃模式的強項。</p>
+          <p><strong>延伸方向：</strong>用 Plan - 規劃模式做功能優先順序與驗收清單，再把結果交給開發同學實作。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label plan">Plan - 規劃模式 Prompt</span>
+              <button class="copy-btn" data-target="p-02-biz">複製 Prompt</button>
+            </div>
+            <pre id="p-02-biz">我想把「七龍珠角色圖鑑」規劃為一個 MVP 數位產品。
+請從產品經理的角度，幫我規劃目標受眾、核心使用情境、功能優先順序（MoSCoW）與成功驗收指標。</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="dept-card">
+        <summary>
+          <span class="dept-tag mkt">數位行銷</span>
+          <strong class="dept-name">產業管理與數位行銷</strong>
+          <span class="dept-hook"><span class="pill pill-agent">Agent - 執行模式</span> 社群貼文預覽頁</span>
+        </summary>
+        <div class="dept-content">
+          <p><strong>為什麼適合你：</strong>把角色資料變成可預覽的社群內容，是數位行銷的日常工作。</p>
+          <p><strong>延伸方向：</strong>讓 Agent - 執行模式直接產出貼文預覽頁，你負責審核文案語氣與族群定位是否合適。</p>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span class="prompt-block-label agent">Agent - 執行模式 Prompt</span>
+              <button class="copy-btn" data-target="p-02-mkt">複製 Prompt</button>
+            </div>
+            <pre id="p-02-mkt">我想為七龍珠角色製作一個「社群推廣貼文預覽」單頁網頁。
+請依據角色特色生成適合社群傳播的文案、Hashtag 與受眾定位，以視覺卡片呈現。</pre>
+          </div>
+        </div>
+      </details>
+
+    </div>
+
+    <!-- 6. 課外發想 -->
+    <h2 class="section-title" id="section-takehome">6. 課外延伸挑戰（Take-Home Challenges）</h2>
+    <p class="section-desc">課後請嘗試延伸你的角色圖鑑，並記得每次都先想清楚該用哪個模式：</p>
+
+    <div style="background: #f4f4f4; border-left: 4px solid #8a3ffc; padding: 20px 24px; margin-bottom: 32px;">
+      <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 12px; color: #161616;">🚀 延伸功能發想：</h3>
+      <ol style="font-size: 15.5px; color: #525252; padding-left: 20px; line-height: 1.7;">
+        <li><strong>搜尋與篩選：</strong>加入搜尋框（API 支援 <code>name</code> 參數）與「依種族篩選」下拉選單（支援 <code>race</code> 參數）。先用 Plan - 規劃模式想好介面，再交給 Agent - 執行模式。</li>
+        <li><strong>分頁：</strong>目前只顯示 12 位角色，請讓頁面能翻頁，看完全部 58 位。思考：是每次翻頁才呼叫 API，還是一次取回全部？</li>
+        <li><strong>角色詳情：</strong>點擊卡片後顯示該角色的出身星球與變身形態（需要呼叫 <code>/characters/{id}</code>）。</li>
+      </ol>
+    </div>
+
+    <div class="cta-banner">
+      <h3>下一步：為 Agent 建立行為規範（Rules）</h3>
+      <p>每次開新對話都要重講「請用繁中」、「角色名稱要這樣翻」嗎？下一模組將介紹 <code>.bob/rules/</code> 規範系統，讓你的團隊標準與個人偏好一次設定、永久生效！</p>
+      <p style="margin-top:14px">
+        <a href="03-bob-rules.html" class="cta-link">前進模組 03：行為規範系統（Rules）→</a>
+      </p>
+    </div>
+
+  </main>
+
+  <footer>
+    <span>Made with IBM Bob</span>
+  </footer>
+
+  <script src="workshop.js"></script>
+</body>
+</html>

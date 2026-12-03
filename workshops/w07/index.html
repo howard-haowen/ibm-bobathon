@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IBM Bob — 全天跨領域 AI Agents 工作流工作坊教材導覽</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="workshop.css">
+</head>
+<body>
+
+  <div class="utility-bar">IBM Bob · 全天跨領域 AI Agents 工作流工作坊</div>
+
+  <nav class="top-nav">
+    <a class="logo" href="index.html">IBM <span>Bob</span></a>
+  </nav>
+
+  <main class="page-content">
+
+    <div class="hero">
+      <p class="hero-eyebrow">教學材料總覽 · 循序漸進階梯學習地圖</p>
+      <h1>全天跨領域<br>AI Agents 工作流工作坊</h1>
+      <p>用 IBM Bob 打造你自己的 <strong>Agentic Workflow</strong>。整個工作坊只有一條主線：以<strong>七龍珠 API</strong> 為資料來源，一步一步做出一個像 <a href="https://web.dragonball-api.com/" target="_blank" rel="noopener">官方範例網站</a> 的網頁應用，最後部署上線。上午學會四大核心支柱（Modes, Rules, Skills, MCP），下午整合成完整的應用。全系列共 6 大漸進模組，附一鍵複製 Prompt 與預期輸出，每個模組都有 8 個科系的延伸專題。</p>
+    </div>
+
+    <nav class="toc" aria-label="頁面目錄">
+      <div class="toc-title">本頁目錄</div>
+      <ol>
+        <li><a href="#section-prep">準備工作</a><span class="toc-sub">— 一鍵取得工作坊專案檔案</span></li>
+        <li><a href="#section-timeline">全天時間軸</a><span class="toc-sub">— 漸進式學習地圖與節奏建議</span></li>
+        <li><a href="#section-modules">全部教材模組（6）</a><span class="toc-sub">— 循序漸進由淺入深</span></li>
+        <li><a href="#section-guide">跨領域學習指南與課後延伸</a></li>
+      </ol>
+    </nav>
+
+    <!-- 1. 準備工作 -->
+    <section id="section-prep" style="padding-bottom: 40px; border-bottom: 1px solid #e0e0e0; margin-bottom: 48px;">
+      <div class="section-heading"><span class="section-num">01</span><h2>準備工作：環境與專案下載</h2></div>
+      <p class="section-desc">本工作坊所有教材、設定檔案與演練資料均存放於 GitHub 專案中。將以下 Prompt 複製並貼給 IBM Bob（<span class="pill pill-agent">Agent - 執行模式</span>），AI 會自動幫你完成 Git 安裝檢查與專案下載：</p>
+
+      <div class="prompt-block">
+        <div class="prompt-block-header">
+          <span class="prompt-block-label agent">Prompt — 安裝 Git 並取得專案檔案（<span class="pill pill-agent">Agent - 執行模式</span>）</span>
+          <button class="copy-btn" data-target="p-git">複製 Prompt</button>
+        </div>
+        <pre id="p-git">請幫我完成以下兩件事，所有步驟都用命令列工具自動執行，不需要我另外開終端機：
+
+1. 偵測我的電腦是否已安裝 Git：
+   - macOS：先確認 Homebrew 是否存在；若有則執行 brew install git；若沒有 Homebrew，先執行官方安裝腳本安裝 Homebrew，再執行 brew install git
+   - Windows：執行 winget install --id Git.Git 安裝
+
+2. 安裝完成後，執行以下指令下載工作坊專案：
+   git clone --single-branch --branch workshop/w07 \
+     https://github.com/howard-haowen/ibm-bobathon.git \
+     ibm-bobathon-w07
+
+完成後告訴我：(a) Git 版本號，(b) 下載的資料夾完整路徑，(c) 資料夾內的頂層檔案清單。</pre>
+      </div>
+
+      <div class="callout-tip">
+        <span class="tip-badge">替代方案</span>
+        <div class="tip-content">若安裝 Git 失敗，可改為直接下載 ZIP 取得專案檔案，下載連結：<a href="https://github.com/howard-haowen/ibm-bobathon/archive/refs/heads/workshop/w07.zip" target="_blank" rel="noopener">https://github.com/howard-haowen/ibm-bobathon/archive/refs/heads/workshop/w07.zip</a></div>
+      </div>
+    </section>
+
+    <!-- 2. 時間軸 -->
+    <section id="section-timeline" style="padding-bottom: 40px; border-bottom: 1px solid #e0e0e0; margin-bottom: 48px;">
+      <div class="section-heading"><span class="section-num">02</span><h2>全天時間軸與學習地圖</h2></div>
+      <p class="section-desc">課程遵循「先 Overview 宏觀視野，後 Specifics 深度機制，最後 Integrated 綜合實戰」的黃金節奏：</p>
+
+      <div class="timeline">
+        <div class="tl-row core">
+          <div class="tl-time">上午 · 導論與核心</div>
+          <div class="tl-body">
+            <strong>模組 01 ➔ 02 ➔ 03 ➔ 04</strong>
+            <p>全景導論與第一次呼叫 API ➔ 三大模式（<span class="pill pill-ask">Ask - 理解模式</span> 讀懂 API、<span class="pill pill-plan">Plan - 規劃模式</span> 規劃、<span class="pill pill-agent">Agent - 執行模式</span> 做出角色圖鑑）➔ 行為規範（Rules 固定繁中譯名與程式品質）➔ 領域技能（用 <code>/create-skill</code> 做出會查 API 的 Skill）</p>
+          </div>
+        </div>
+        <div class="tl-row b">
+          <div class="tl-time">下午 · 連接與實戰</div>
+          <div class="tl-body">
+            <strong>模組 05 ➔ 06</strong>
+            <p>外部連接（用 Excalidraw MCP 畫出 API 架構，並到 mcpservers.org 找更多工具）➔ 整合實戰（擴充成完整應用 ➔ <code>deploy-to-vercel</code> 雲端上線 ➔ <code>frontend-slides</code> 成果簡報）</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 全部教材 -->
+    <section id="section-modules" style="padding-bottom: 40px; border-bottom: 1px solid #e0e0e0; margin-bottom: 48px;">
+      <div class="section-heading"><span class="section-num">03</span><h2>全部教材模組（共 6 篇）</h2></div>
+
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px;">
+        
+        <!-- Module 01 -->
+        <a class="card core" href="01-agentic-ai-overview.html" style="text-decoration:none; color:inherit; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="card-eyebrow" style="color:#0f62fe;">模組 01 · 導論概覽</p>
+            <h3>全景導論：從 Prompt 到 Agentic Workflow 與四大支柱</h3>
+            <p style="font-size:15.5px; line-height: 1.6; color:#525252; margin:8px 0 16px;">認識本工作坊的七龍珠主線專案，理解單次對話與自主代理工作流的差異，並用 Bob 呼叫第一支 API。</p>
+          </div>
+          <div>
+            <p class="card-meta">適合：所有科系 ｜ 成果：第一次 API 呼叫與環境檢查</p>
+            <span class="card-cta">開始學習 →</span>
+          </div>
+        </a>
+
+        <!-- Module 02 -->
+        <a class="card core" href="02-bob-modes.html" style="text-decoration:none; color:inherit; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="card-eyebrow" style="color:#0f62fe;">模組 02 · 核心模式</p>
+            <h3>三大模式：從讀懂 API 到做出繁體中文角色圖鑑</h3>
+            <p style="font-size:15.5px; line-height: 1.6; color:#525252; margin:8px 0 16px;">依序實戰 <span class="pill pill-ask">Ask - 理解模式</span>（讀懂 API 架構）➔ <span class="pill pill-plan">Plan - 規劃模式</span>（規劃網頁與翻譯策略）➔ <span class="pill pill-agent">Agent - 執行模式</span>（做出前 12 位角色的圖鑑網頁）。</p>
+          </div>
+          <div>
+            <p class="card-meta">適合：所有科系 ｜ 成果：<code>dragonball/</code> 角色圖鑑網頁</p>
+            <span class="card-cta">開始學習 →</span>
+          </div>
+        </a>
+
+        <!-- Module 03 -->
+        <a class="card core" href="03-bob-rules.html" style="text-decoration:none; color:inherit; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="card-eyebrow" style="color:#da1e28;">模組 03 · 行為規範</p>
+            <h3>行為規範系統（Rules）：持久化約束與品質護欄</h3>
+            <p style="font-size:15.5px; line-height: 1.6; color:#525252; margin:8px 0 16px;">學習 <code>.bob/rules/</code> 設定機制，把「固定角色譯名、API 使用方式、前端與程式品質」寫成規則，讓 Bob 不再前後不一致。</p>
+          </div>
+          <div>
+            <p class="card-meta">適合：所有科系 ｜ 成果：專案 Rules 規範套裝</p>
+            <span class="card-cta">開始學習 →</span>
+          </div>
+        </a>
+
+        <!-- Module 04 -->
+        <a class="card core" href="04-bob-skills.html" style="text-decoration:none; color:inherit; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="card-eyebrow" style="color:#8a3ffc;">模組 04 · 領域技能</p>
+            <h3>領域技能生態（Skills）：/find-skills 與 /create-skill</h3>
+            <p style="font-size:15.5px; line-height: 1.6; color:#525252; margin:8px 0 16px;">解構 <code>SKILL.md</code> 結構，用 <code>/find-skills</code> 探索技能庫，並以內建的 <code>/create-skill</code> 做出會呼叫七龍珠 API 回答問題的 Skill。</p>
+          </div>
+          <div>
+            <p class="card-meta">適合：所有科系 ｜ 成果：<code>dragonball-qa</code> 技能</p>
+            <span class="card-cta">開始學習 →</span>
+          </div>
+        </a>
+
+        <!-- Module 05 -->
+        <a class="card b" href="05-bob-mcp.html" style="text-decoration:none; color:inherit; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="card-eyebrow" style="color:#198038;">模組 05 · 外部連接</p>
+            <h3>外部連接（MCP）：用 Excalidraw 畫出架構，並找到更多工具</h3>
+            <p style="font-size:15.5px; line-height: 1.6; color:#525252; margin:8px 0 16px;">掌握 Model Context Protocol 與 <code>.bob/mcp.json</code>，用 Excalidraw MCP 畫出七龍珠 API 與你的網頁架構，並學會到 mcpservers.org 評估新的 Server。</p>
+          </div>
+          <div>
+            <p class="card-meta">適合：所有科系 ｜ 成果：架構圖與 MCP 連線、排錯能力</p>
+            <span class="card-cta">開始學習 →</span>
+          </div>
+        </a>
+
+        <!-- Module 06 -->
+        <a class="card a" href="06-integrated-practice.html" style="text-decoration:none; color:inherit; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="card-eyebrow" style="color:#0043ce;">模組 06 · 整合實戰</p>
+            <h3>整合實戰：完成七龍珠圖鑑並部署上線</h3>
+            <p style="font-size:15.5px; line-height: 1.6; color:#525252; margin:8px 0 16px;">串聯四大支柱：研究參考網站 ➔ Tech Spec ➔ 分階段實作（全部角色、星球、變身、搜尋）➔ Vercel 上線，再做一個屬於你科系的專題。</p>
+          </div>
+          <div>
+            <p class="card-meta">適合：所有科系 ｜ 成果：公開網址的完整網頁應用</p>
+            <span class="card-cta">開始學習 →</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- 4. 學習指南 -->
+    <section id="section-guide" style="padding-bottom: 40px; margin-bottom: 48px;">
+      <div class="section-heading"><span class="section-num">04</span><h2>跨領域學習指南與課後延伸</h2></div>
+      <p class="section-desc">每個模組都有「各科系延伸」區塊，提供一個延伸方向與可直接複製的 Prompt。以下是各科系建議的切入點：</p>
+
+      <div style="background: #f4f4f4; border-left: 4px solid #0f62fe; padding: 24px; margin-bottom: 24px;">
+        <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 12px; color: #161616;">🎓 給不同科系同學的學習建議：</h3>
+        <ul style="font-size: 15.5px; color: #525252; padding-left: 20px; line-height: 1.8;">
+          <li><strong>綠能與資訊科技：</strong>把 <code>ki</code> 當成能量數值，練習資料清洗、單位換算與視覺化，並養成「寫清楚假設」的習慣。</li>
+          <li><strong>資管：</strong>關注資料品質與資料字典，體會「外部資料不可盡信」，並用 <span class="pill pill-plan">Plan - 規劃模式</span>先寫規格再實作。</li>
+          <li><strong>資工：</strong>重點放在模組化、快取、錯誤處理與測試清單，用 Rules 固定程式品質標準。</li>
+          <li><strong>華語：</strong>用角色譯名與詞彙做學習工具，並實際體驗「譯名需要人來確認」，Rules 能讓 AI 遵守你的用語標準。</li>
+          <li><strong>應用科學系化學組：</strong>練習分類與符號化呈現，並留意 AI 產出的資料要核對來源。</li>
+          <li><strong>應用科學系物理組：</strong>處理跨越極大數量級的數值，練習對數尺度、倍數估算與標示不確定性。</li>
+          <li><strong>產業經營：</strong>把專案當成產品，練習定位、MVP 範圍與成效指標，並用簡報呈現成果。</li>
+          <li><strong>產業管理與數位行銷：</strong>思考作品如何被看見：分享連結、頁面描述與文案，並注意不要宣稱做不到的效果。</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>Made with IBM Bob</span>
+  </footer>
+
+  <script src="workshop.js"></script>
+</body>
+</html>
